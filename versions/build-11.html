@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>CS2 Map Builder</title>
+<html lang="en"><head><meta charset="utf-8"><title>Terrain Editor</title>
+<link rel="icon" href="data:image/png;base64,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">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box}
@@ -41,7 +42,26 @@ label.k{display:flex;gap:4px;align-items:center}
 .pr{display:grid;grid-template-columns:74px 1fr 40px;gap:4px 6px;align-items:center}
 .pr input[type=range]{width:100%}.pr input[type=number]{width:100%}
 @media (max-width:1000px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 10px minmax(0,1fr)}#split{cursor:row-resize}#split::after{left:0;right:0;top:3px;bottom:3px}}
+
+#split.rows{cursor:row-resize}#split.rows::after{left:0;right:0;top:3px;bottom:3px}
+#menubar{display:flex;align-items:center;gap:2px;padding:0 8px;height:28px;background:#0f1418;border-bottom:1px solid #2c3743;flex:none;position:relative;z-index:40;user-select:none}
+#menubar .mb,#menubar .mbtn{background:none;border:none;border-radius:4px;padding:4px 11px;color:#cfe3f2;cursor:pointer;font:inherit}
+#menubar .mb:hover,#menubar .mb.open,#menubar .mbtn:hover{background:#2a3b4b}
+#menubar .brand{font-weight:600;color:#9cd;margin-right:10px;display:flex;gap:6px;align-items:center}
+#menubar .brand img{width:16px;height:16px;border-radius:3px}
+#mbTitle{margin-left:auto;color:#8a9bab;margin-right:10px}
+#menubar select{padding:2px 6px;font-size:11px;max-width:230px}#btnRefresh{margin-left:6px}#btnRefresh.upd{background:#8a4a10!important;box-shadow:0 0 0 1px #ff9020}
+.menu{position:fixed;z-index:60;min-width:240px;background:#171d23;border:1px solid #46586a;border-radius:6px;padding:4px;box-shadow:0 8px 24px #000b}
+.mi{display:flex;gap:22px;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.mi:hover{background:#2a4a63}.mi.dis{opacity:.4;pointer-events:none}.mi small{color:#8a9bab}
+.msep{height:1px;background:#2c3743;margin:4px 2px}
+#modal{position:fixed;inset:0;z-index:80;background:#000a;display:none;align-items:center;justify-content:center}
+#modal>div{background:#171d23;border:1px solid #46586a;border-radius:8px;padding:16px 22px;width:min(660px,92vw);max-height:84vh;overflow:auto;line-height:1.45}
+#modal h3{margin:0 0 8px;color:#9cd;font-size:15px}#modal table{border-collapse:collapse;width:100%}#modal td{padding:3px 8px 3px 0;vertical-align:top}#modal td:first-child{color:#9cd;white-space:nowrap;width:1%}
+#modal h4{margin:12px 0 4px;color:#cfe3f2;font-size:12px}
 </style></head><body>
+<nav id="menubar"><span class="brand"><img alt="" src="data:image/png;base64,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">Terrain Editor</span><button class="mb" data-m="File">File</button><button class="mb" data-m="Edit">Edit</button><button class="mb" data-m="Window">Window</button><button class="mb" data-m="Help">Help</button><span id="mbTitle"></span><select id="verSel" title="Switch to another version"></select><button class="mbtn" id="btnRefresh" title="Check for a newer version">⟳ Refresh</button></nav>
+<div id="modal"><div></div></div>
 <div id="app">
 
 <!-- ================= SOURCE ================= -->
@@ -77,9 +97,9 @@ label.k{display:flex;gap:4px;align-items:center}
  <header>
   <div class="row"><h2>2 &middot; Map builder</h2>
    Flat base at <input id="ground" type="number" value="0" step="10"> m <button id="bNew" title="Reset the base terrain to flat. Objects are kept.">Reset base</button>
-   <label class="b">Open Heightmap<input id="fHM" type="file" accept="image/png" hidden></label>
-   <label class="b">Open Worldmap<input id="fWM" type="file" accept="image/png" hidden></label>
-   <button id="bUndo" disabled>Undo</button><button id="mOrbit" class="on">Orbit</button> <span style="white-space:nowrap"><select id="addB" title="Add a scale reference object"><option value="">Add Object</option><option value="ggb">Golden Gate Bridge</option><option value="clear">Remove all</option></select><span class="i" tabindex="0" data-tip="Reference objects are for judging scale only. They are never part of Heightmap.png or Worldmap.png.&#10;&#10;Golden Gate Bridge: real size, 1:1. 2,737 m long, 1,280 m main span, towers 227 m tall, deck 27 m wide and 67 m above the water. Cities: Skylines 2 keeps real sizes in the vertical direction, so heights are never scaled.&#10;&#10;In this window: it appears in the Objects list. Use Move objects to drag it, or the panel to set position, rotation and size. The Scale slider changes length and width only. “Water line” is the height it stands over.">i</span></span>
+   <label class="b" style="display:none">Open Heightmap<input id="fHM" type="file" accept="image/png" hidden></label>
+   <label class="b" style="display:none">Open Worldmap<input id="fWM" type="file" accept="image/png" hidden></label>
+   <button id="bUndo" disabled>Undo</button><button id="bRedo" disabled title="Ctrl+Shift+Z">Redo</button><button id="mOrbit" class="on">Orbit</button> <span style="white-space:nowrap"><select id="addB" title="Add a scale reference object"><option value="">Add Object</option><option value="ggb">Golden Gate Bridge</option><option value="clear">Remove all</option></select><span class="i" tabindex="0" data-tip="Reference objects are for judging scale only. They are never part of Heightmap.png or Worldmap.png.&#10;&#10;Golden Gate Bridge: real size, 1:1. 2,737 m long, 1,280 m main span, towers 227 m tall, deck 27 m wide and 67 m above the water. Cities: Skylines 2 keeps real sizes in the vertical direction, so heights are never scaled.&#10;&#10;In this window: it appears in the Objects list. Use Move objects to drag it, or the panel to set position, rotation and size. The Scale slider changes length and width only. “Water line” is the height it stands over.">i</span></span>
   </div>
   <div class="row sep">
    <button id="mPlace">Move objects</button><button id="mMarq" title="Drag a box to select objects. Hold Shift to add to the selection.">Marquee</button><span class="i" tabindex="0" data-tip="3D view&#10;Left-drag: orbit (Orbit button on), or move the clicked object (Move objects on), or draw a selection box (Marquee on)&#10;Shift + click or Shift + box: add to / remove from the selection&#10;Right-drag with objects selected (Move objects on): rotate them. With nothing selected it pans.&#10;Hold the scroll wheel (middle button) and drag: orbit, in either mode&#10;Right-drag: pan&#10;Scroll wheel: zoom&#10;W A S D: move around (hold Shift to go faster)&#10;&#10;2D view&#10;Drag, right-drag or middle-drag: pan&#10;Scroll wheel: zoom&#10;W A S D: pan (Shift = faster)&#10;&#10;Between the windows: drag the divider to resize, double-click it to reset.">i</span>
@@ -91,7 +111,7 @@ label.k{display:flex;gap:4px;align-items:center}
    <label class="k"><input id="tintObj" type="checkbox" checked>tint objects</label>
   </div>
   <div class="row">
-   <button id="bSave">Save project</button><label class="b">Load project<input id="fProj" type="file" hidden></label>
+   <button style="display:none" id="bSave" title="Save to the current file (Ctrl+S)">Save</button><button style="display:none" id="bSaveAs">Save as&hellip;</button><button style="display:none" id="bFolder" title="Choose the folder your saves live in">Save folder&hellip;</button><span style="display:none"><span class="i" tabindex="0" data-tip="Saves are .cs2map project files: your objects, their positions and settings (and the base terrain if you tick the box).&#10;&#10;Save folder: pick a folder once, for example a new folder called Terrain Editor Saves on your Desktop (the picker has a New Folder button). The app remembers it, and Save as and Load will open there.&#10;&#10;Save writes straight over the current file. Save as asks for a new name. Ctrl+S is the same as Save. If you have not saved yet, Save works like Save as.&#10;&#10;Needs Chrome or Edge. In other browsers the project downloads to your normal Downloads folder instead.">i</span></span><label class="b" style="display:none">Load project<input id="fProj" type="file" hidden></label><span id="saveWhere" class="dim" style="display:none"></span>
    <label class="k" title="Also store the opened Heightmap/Worldmap base terrain inside the project file (large, 10-40 MB)"><input id="incBase" type="checkbox">include base terrain</label>
   </div>
   <div class="row">
@@ -463,6 +483,7 @@ function bake(){const hm=HM.slice(),wm=WM.slice(),vis=objs.filter(o=>o.visible&&
 /* =====================================================================
    OBJECTS (non-destructive; list in the side panel)
    ===================================================================== */
+let dirty=false,redoS=[];
 let selSet=new Set(),grpSig='',grpLast=0,brot=null,mq=null;
 let objs=[],selId=null,nextId=1,hist=[],editOpen=false,editTimer=0,baseMode='flat',baseNames={hm:'',wm:''};
 const selObj=()=>objs.find(o=>o.id===selId)||null;
@@ -473,10 +494,15 @@ function updateCtl(){try{ctl.mouseButtons.RIGHT=(mode==='place'&&selList().lengt
 function applyRot(items,px,py,d){const c=Math.cos(d),sn=Math.sin(d);for(const it of items){const o=objs.find(q=>q.id===it.id);if(!o)continue;o.P.x=px+c*(it.x-px)-sn*(it.y-py);o.P.y=py+sn*(it.x-px)+c*(it.y-py);o.P.rot=it.r+d}}
 function rotItems(L){const px=L.reduce((a,o)=>a+o.P.x,0)/L.length,py=L.reduce((a,o)=>a+o.P.y,0)/L.length;return{px,py,items:L.map(o=>({id:o.id,x:o.P.x,y:o.P.y,r:o.P.rot}))}}
 function snapObjs(){return{sel:selId,sels:[...selSet],objs:objs.map(o=>({...o,P:{...o.P}}))}}
-function pushHist(){hist.push(snapObjs());if(hist.length>60)hist.shift();$('bUndo').disabled=false;editOpen=false}
+function pushHist(){hist.push(snapObjs());if(hist.length>60)hist.shift();redoS=[];$('bUndo').disabled=false;$('bRedo').disabled=true;editOpen=false;if(!dirty){dirty=true;updTitle()}}
 function touch(){if(!editOpen){pushHist();editOpen=true}clearTimeout(editTimer);editTimer=setTimeout(()=>{editOpen=false},900)}
-function undo(){const h=hist.pop();if(!h)return;objs=h.objs;qsel(h.sels||(h.sel!=null?[h.sel]:[]));$('bUndo').disabled=!hist.length;editOpen=false;renderList();syncProps();refreshB();say('bld','Undone.')}
-$('bUndo').onclick=undo;
+function undo(){const h=hist.pop();if(!h)return;redoS.push(snapObjs());$('bRedo').disabled=false;if(!dirty){dirty=true;updTitle()}objs=h.objs;qsel(h.sels||(h.sel!=null?[h.sel]:[]));$('bUndo').disabled=!hist.length;editOpen=false;renderList();syncProps();refreshB();say('bld','Undone.')}
+function redo(){const h=redoS.pop();if(!h)return;hist.push(snapObjs());objs=h.objs;qsel(h.sels||[]);$('bUndo').disabled=false;$('bRedo').disabled=!redoS.length;editOpen=false;
+ if(!dirty){dirty=true;updTitle()}renderList();syncProps();refreshB();say('bld','Redone.')}
+$('bUndo').onclick=undo;$('bRedo').onclick=redo;
+function selectAll(){setSel(objs.filter(o=>o.visible).map(o=>o.id))}
+function invertSel(){setSel(objs.filter(o=>o.visible&&!selSet.has(o.id)).map(o=>o.id))}
+function dupSel(){const L=selList();if(!L.length)return;pushHist();const ids=[];for(const o of L){const c={...o,id:nextId++,name:o.name+' copy',P:{...o.P,x:o.P.x+1500,y:o.P.y+1500}};objs.push(c);ids.push(c.id)}qsel(ids);renderList();syncProps();refreshB()}
 function addObject(piece,name){pushHist();const o={id:nextId++,name,piece,visible:true,mode:'add',level:0,levelSet:false,P:{x:WORLD/2,y:WORLD/2,rot:0,scale:1,hs:1}};objs.push(o);qsel([o.id]);renderList();syncProps();refreshB();return o}
 
 function addRef(type){const d=REFDEFS[type];pushHist();
@@ -524,11 +550,11 @@ $('oName').oninput=e=>{const o=selObj();if(!o)return;touch();o.name=e.target.val
 ['rot','scl','hsl'].forEach(i=>$(i).oninput=()=>{const sl=selList();syncSliderLabels();if(sl.length>1){if(i==='rot'){touch();const g=rotItems(sl);applyRot(g.items,g.px,g.py,(+$('rot').value-grpLast)*Math.PI/180)}grpLast=+$('rot').value;refreshB();return}const o=selObj();if(!o)return;touch();o.P.rot=$('rot').value*Math.PI/180;o.P.scale=$('scl').value/100;o.P.hs=$('hsl').value/100;syncProps();refreshB()});
 $('oMode').onchange=e=>{const o=selObj();if(!o)return;pushHist();o.mode=e.target.value;if(o.mode==='max'&&!o.levelSet)o.level=Math.round(terrainUnder(o));syncProps();renderList();refreshB()};
 $('oLevel').oninput=e=>{const o=selObj();if(!o||e.target.value==='')return;touch();o.level=+e.target.value;o.levelSet=true;syncProps();refreshB()};
-$('oDup').onclick=()=>{const o=selObj();if(!o)return;pushHist();const c={...o,id:nextId++,name:o.name+' copy',P:{...o.P,x:o.P.x+1500,y:o.P.y+1500}};objs.push(c);qsel([c.id]);renderList();syncProps();refreshB()};
+$('oDup').onclick=dupSel;
 $('oDel').onclick=()=>{const L=selList();if(!L.length)return;pushHist();objs=objs.filter(q=>!selSet.has(q.id));qsel([]);renderList();syncProps();refreshB()};
 addEventListener('keydown',e=>{if(lassoPts||(overS&&selSrcRef)||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.key==='Delete'||e.key==='Backspace'){$('oDel').click();e.preventDefault()}
- else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){undo();e.preventDefault()}
+ else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){undo();e.preventDefault()}
  else if(e.key==='Escape'&&(mode==='place'||mode==='marquee'))selectObj(null)});
 function activeObjs(mppT){const add=[],max=[];for(const o of objs){if(!o.visible||o.isRef)continue;const pc=o.piece,isMax=o.mode==='max';
  (isMax?max:add).push({smp:makeSampler(pc,o.P,mppT,isMax),x:o.P.x,y:o.P.y,r:.5*Math.hypot(pc.w,pc.h)*pc.mpp*o.P.scale+2*mppT,sel:selSet.has(o.id),level:o.level||0})}
@@ -549,8 +575,8 @@ function objAt(wx,wy){for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(!o.vi
    ===================================================================== */
 const packFloats=f=>deflate(new Uint8Array(f.buffer,f.byteOffset,f.byteLength));
 async function unpackFloats(u8){const raw=await inflate(u8);return new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))}
-async function saveProject(){
- say('bld','Saving project…');await tick();
+async function buildProject(){
+ say('bld','Preparing project…');await tick();
  const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
  const hdr={app:'CS2MapBuilder',version:2,saved:new Date().toISOString(),ground:+$('ground').value||0,nextId,
   settings:{blendKm:+$('blendKm').value,autoBlend:$('autoBlend').checked,bScale:+$('bScale').value,cmax:+$('cmax').value,ex:+$('ex').value,bcint:+$('bcint').value},
@@ -559,12 +585,13 @@ async function saveProject(){
  for(const o of objs){if(o.isRef){hdr.objects.push({isRef:true,ref:o.ref,name:o.name,visible:o.visible,level:o.level||0,levelSet:true,P:o.P});continue}hdr.objects.push({name:o.name,visible:o.visible,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,blob:add(await packFloats(o.piece.lv[0].d)),mblob:o.piece.lv[0].m?add(await packFloats(o.piece.lv[0].m)):null}})}
  let off=0;hdr.blobs=blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r});
  const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([67,83,50,77,65,80,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
- const blob=new Blob([pre,hj,...blobs],{type:'application/octet-stream'});download(blob,'CS2 Map Project.cs2map');
- say('bld',`Saved ${objs.length} object${objs.length===1?'':'s'} to "CS2 Map Project.cs2map" (${(blob.size/1048576).toFixed(1)} MB).`+(baseMode==='files'&&!$('incBase').checked?' The base terrain files are not inside it: re-open them after loading.':''))}
+ return new Blob([pre,hj,...blobs],{type:'application/octet-stream'})
+}
+const baseNote=()=>baseMode==='files'&&!$('incBase').checked?' The base terrain files are not inside it: re-open them after loading.':'';
 async function loadProject(f){
  say('bld','Loading project…');await tick();
  try{const ab=await f.arrayBuffer(),u=new Uint8Array(ab);
-  if(String.fromCharCode(...u.subarray(0,8))!=='CS2MAP01')throw new Error('this is not a CS2 Map Builder project file');
+  if(String.fromCharCode(...u.subarray(0,8))!=='CS2MAP01')throw new Error('this is not a Terrain Editor project file');
   const hl=new DataView(ab).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len);
   const list=[];let id=1;
   for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])list.push({id:id++,name:o.name,isRef:true,ref:o.ref,piece:null,visible:o.visible!==false,mode:'add',level:o.level||0,levelSet:true,P:o.P});continue}const d=await unpackFloats(blob(o.piece.blob)),m=o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null;list.push({id:id++,name:o.name,visible:o.visible!==false,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,lv:pieceLevels(o.piece.w,o.piece.h,d,m)}})}
@@ -575,9 +602,39 @@ async function loadProject(f){
   else if(bs.mode==='flat'){$('ground').value=hdr.ground||0;WM.fill(hdr.ground||0);HM.fill(hdr.ground||0);hmLoaded=false;baseMode='flat';baseNames={hm:'',wm:''};layerVer++}
   else{note=` The project used base terrain from files (${[bs.hmName&&'Heightmap "'+bs.hmName+'"',bs.wmName&&'Worldmap "'+bs.wmName+'"'].filter(Boolean).join(' and ')||'unnamed'}). Re-open them with Open Heightmap / Open Worldmap. The current base was left as it is.`}
   pushHist();objs=list;nextId=id;qsel([]);renderList();syncProps();refreshB();
-  say('bld',`Loaded ${list.length} object${list.length===1?'':'s'}.`+note+' Undo brings back what was there before.')}
+  dirty=false;updTitle();say('bld',`Loaded ${list.length} object${list.length===1?'':'s'}.`+note+' Undo brings back what was there before.')}
  catch(err){say('bld','Could not load that project: '+err.message,true)}}
-$('bSave').onclick=saveProject;
+
+/* ---- save folder, Save, Save as (File System Access API; falls back to a download) ---- */
+const FSA=!!(window.showSaveFilePicker&&window.showDirectoryPicker);
+let saveDir=null,curFile=null;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('cs2mapbuilder',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function kvSet(k,v){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}}
+async function kvGet(k){try{const d=await idb();return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+function whereLabel(){updTitle();$('saveWhere').textContent=(curFile?'File: '+curFile.name:'')+(saveDir?(curFile?' • ':'')+'Folder: '+saveDir.name:'')||''}
+const PTYPES=[{description:'Terrain Editor project',accept:{'application/octet-stream':['.cs2map']}}];
+async function writeTo(h,blob){const w=await h.createWritable();await w.write(blob);await w.close()}
+async function chooseFolder(){
+ if(!FSA){say('bld','Choosing a save folder needs Chrome or Edge. Projects will download to your Downloads folder instead.',true);return false}
+ try{const h=await showDirectoryPicker({id:'cs2saves',mode:'readwrite',startIn:'desktop'});saveDir=h;await kvSet('saveDir',h);whereLabel();
+  say('bld','Save folder set to "'+h.name+'". Save as and Load will open there.');return true}
+ catch(e){if(e.name!=='AbortError')say('bld','Could not use that folder: '+e.message+' Try making a new folder on your Desktop and choose that.',true);return false}}
+async function saveProject(asNew){
+ if(!FSA){const b=await buildProject();download(b,'Terrain Project.cs2map');dirty=false;updTitle();say('bld','Saved Terrain Project.cs2map to your Downloads folder. (Save folders need Chrome or Edge.)'+baseNote());return}
+ let h=(!asNew&&curFile)||null;
+ if(h){try{if(await h.queryPermission({mode:'readwrite'})!=='granted'&&await h.requestPermission({mode:'readwrite'})!=='granted')h=null}catch(e){h=null}}
+ if(!h){try{h=await showSaveFilePicker({id:'cs2saves',suggestedName:curFile?curFile.name:'Terrain Project.cs2map',startIn:saveDir||'desktop',types:PTYPES})}
+  catch(e){if(e.name!=='AbortError')say('bld','Could not save: '+e.message,true);return}}
+ try{const b=await buildProject();await writeTo(h,b);curFile=h;dirty=false;addRecent(h);whereLabel();
+  say('bld','Saved '+h.name+(saveDir?' in '+saveDir.name:'')+' ('+(b.size/1048576).toFixed(1)+' MB) at '+new Date().toLocaleTimeString()+'.')}
+ catch(e){say('bld','Could not save: '+e.message,true)}}
+$('bSave').onclick=()=>saveProject(false);$('bSaveAs').onclick=()=>saveProject(true);$('bFolder').onclick=chooseFolder;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(e.shiftKey)}});
+document.querySelector('label.b:has(#fProj)').addEventListener('click',async e=>{
+ if(!window.showOpenFilePicker)return;e.preventDefault();
+ try{const[h]=await showOpenFilePicker({id:'cs2saves',startIn:saveDir||'desktop',types:PTYPES});const f=await h.getFile();await loadProject(f);curFile=h;addRecent(h);whereLabel()}
+ catch(err){if(err.name!=='AbortError')say('bld','Could not open that file: '+err.message,true)}});
+(async()=>{const h=await kvGet('saveDir');if(h&&h.kind==='directory'){saveDir=h;whereLabel()}})();
 $('fProj').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadProject(f)};
 
 /* =====================================================================
@@ -822,16 +879,20 @@ function setViewMode(m){viewMode=m;const d2=m==='2d';el.style.display=d2?'none':
 $('v3d').onclick=()=>setViewMode('3d');$('v2d').onclick=()=>setViewMode('2d');$('bcint').oninput=refreshB;$('vFit').onclick=()=>{fit2D();refreshB()};
 $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 
-// ---- resizable split between the two windows ----
-{const app=$('app'),dv=$('split');let frac=.5,dragging=false;
- const narrow=()=>matchMedia('(max-width:1000px)').matches;
- const apply=()=>{const t=`minmax(0,${frac}fr) 10px minmax(0,${1-frac}fr)`;if(narrow()){app.style.gridTemplateColumns='';app.style.gridTemplateRows=t}else{app.style.gridTemplateRows='';app.style.gridTemplateColumns=t}};
+// ---- resizable split between the two windows (also driven by the Window menu) ----
+{const app=$('app'),dv=$('split');let frac=.5,dragging=false,view='both',orient='auto';
+ const narrow=()=>orient==='rows'||(orient==='auto'&&matchMedia('(max-width:1000px)').matches);
+ const apply=()=>{const pn=app.querySelectorAll(':scope>.pane');pn[0].style.display=view==='bld'?'none':'';pn[1].style.display=view==='src'?'none':'';dv.style.display=view==='both'?'':'none';
+  if(view!=='both'){app.style.gridTemplateColumns='minmax(0,1fr)';app.style.gridTemplateRows='minmax(0,1fr)';return}
+  const t=`minmax(0,${frac}fr) 10px minmax(0,${1-frac}fr)`;
+  if(narrow()){app.style.gridTemplateColumns='minmax(0,1fr)';app.style.gridTemplateRows=t;dv.classList.add('rows')}else{app.style.gridTemplateRows='';app.style.gridTemplateColumns=t;dv.classList.remove('rows')}};
  const setF=e=>{const r=app.getBoundingClientRect();let f;if(narrow())f=Math.min(.8,Math.max(.2,(e.clientY-r.top)/r.height));else{f=(e.clientX-r.left)/r.width;f=Math.min(1-480/r.width,Math.max(300/r.width,f))}frac=f;apply()};
  dv.addEventListener('pointerdown',e=>{dragging=true;dv.setPointerCapture(e.pointerId);dv.classList.add('drag');document.body.style.userSelect='none';e.preventDefault()});
  dv.addEventListener('pointermove',e=>{if(dragging)setF(e)});
  dv.addEventListener('pointerup',()=>{dragging=false;dv.classList.remove('drag');document.body.style.userSelect=''});
  dv.addEventListener('dblclick',()=>{frac=.5;apply()});
- addEventListener('resize',apply)}
+ addEventListener('resize',apply);
+ window.CS2layout={setView:v=>{view=v;apply()},setOrient:o=>{orient=o;apply()},reset:()=>{frac=.5;view='both';orient='auto';apply()},get:()=>({view,orient})}}
 
 // ---- info icons (reusable: <span class="i" data-tip="...">i</span>) ----
 {const tip=$('tip');
@@ -841,6 +902,107 @@ $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
  document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.i'))tip.style.display='none'});
  document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('i'))show(e.target)});
  document.addEventListener('focusout',()=>{tip.style.display='none'})}
+
+
+/* =====================================================================
+   MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
+   ===================================================================== */
+const APP_BUILD=11,BUILDS=[
+ {n:10,t:'Renamed Terrain Editor, new icon',f:'versions/build-10.html'},
+ {n:9,t:'Menu bar, Redo, window layouts',f:'versions/build-9.html'},
+ {n:8,t:'Save, Save as, Save folder, Ctrl+S',f:'versions/build-8.html'},
+ {n:7,t:'Marquee select, multi-select, group move and rotate',f:'versions/build-7.html'},
+ {n:6,t:'Golden Gate Bridge reference object',f:'versions/build-6.html'},
+];
+const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
+const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let recent=[];
+async function addRecent(h){recent=[{name:h.name,h},...recent.filter(r=>r.name!==h.name)].slice(0,5);await kvSet('recent',recent);}
+(async()=>{const r=await kvGet('recent');if(Array.isArray(r))recent=r})();
+async function openRecent(r){try{if(await r.h.queryPermission({mode:'read'})!=='granted'&&await r.h.requestPermission({mode:'read'})!=='granted')return;
+  const f=await r.h.getFile();await loadProject(f);curFile=r.h;addRecent(r.h);whereLabel()}catch(e){say('bld','Could not open '+r.name+': '+e.message,true)}}
+function openProject(){document.querySelector('label.b:has(#fProj)').click()}
+function newProject(){if(dirty&&!confirm('Start a new project? Changes since your last save will be lost.'))return;
+ objs=[];hist=[];redoS=[];qsel([]);curFile=null;$('bUndo').disabled=true;$('bRedo').disabled=true;$('bNew').click();renderList();syncProps();refreshB();dirty=false;whereLabel();say('bld','New project: flat map, no objects.')}
+async function revertProject(){if(!curFile)return;if(dirty&&!confirm('Reload the saved file? Changes since your last save will be lost.'))return;
+ try{await loadProject(await curFile.getFile())}catch(e){say('bld','Could not reload: '+e.message,true)}}
+function updTitle(){const n=curFile?curFile.name.replace(/\.cs2map$/,''):'Untitled';$('mbTitle').textContent=n+(dirty?' ●':'');document.title=(dirty?'* ':'')+n+' – Terrain Editor'}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+function showModal(html){const m=$('modal');m.firstElementChild.innerHTML=html+'<div style="text-align:right;margin-top:12px"><button id="mdClose">Close</button></div>';m.style.display='flex';$('mdClose').onclick=()=>m.style.display='none'}
+$('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))$('modal').style.display='none'});
+function showControls(){const R=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;showModal('<h3>Controls and shortcuts</h3>'
+ +'<h4>Builder, 3D view</h4><table>'+R('Left-drag','Orbit (Orbit on) • move the clicked object (Move objects on) • draw a selection box (Marquee on)')+R('Middle-drag','Orbit in any mode')+R('Right-drag','Pan. With objects selected in Move objects mode: rotate them')+R('Scroll','Zoom')+R('W A S D','Move around (Shift = faster)')+'</table>'
+ +'<h4>Builder, 2D view</h4><table>'+R('Drag / right-drag / middle-drag','Pan (right-drag rotates a selection in Move objects mode)')+R('Scroll','Zoom')+R('W A S D','Pan')+'</table>'
+ +'<h4>Selecting</h4><table>'+R('Click','Select one object')+R('Shift + click / Shift + box','Add to or remove from the selection')+R(CT+'A / Alt+A / '+CT+'I','Select all / none / invert')+R('B / G','Marquee / Move objects (mouse over the builder)')+R('Del or X',"Delete selected")+R(CT+'D','Duplicate')+R(CT+'Z / '+CT+'Shift+Z','Undo / Redo')+'</table>'
+ +'<h4>Source window</h4><table>'+R('Left-drag','Paint with the brush (Brush) • click points (Lasso)')+R('Right/middle/Space-drag','Pan')+R('Scroll','Zoom')+R('W A S D','Pan (Shift = faster)')+R('Reference object','Drag to move, Shift + scroll to rotate, Del removes')+'</table>'
+ +'<h4>Files</h4><table>'+R(CT+'S','Save')+R(CT+'Shift+S','Save as')+R(CT+'O','Open a project')+R('Home','Frame the whole map (mouse over the builder)')+'</table>')}
+function showAbout(){showModal(`<h3>Terrain Editor</h3><p>Build ${APP_BUILD}. Import terraining.com heightmaps, copy terrain into a flat map as editable objects, preview in 3D or 2D, and export <b>Heightmap.png</b> and <b>Worldmap.png</b> for the Cities: Skylines 2 map editor.</p><p class="dim">Everything runs in your browser. Nothing is uploaded anywhere.</p>`)}
+const BASE=/\/versions\/[^/]*$/.test(location.pathname)?'../':'';
+function leave(msg,url){if(dirty&&!confirm(msg+' Save first, because changes since your last save will be lost. Continue?'))return false;dirty=false;location.href=url;return true}
+function goBuild(b){leave('Open build '+b.n+'?',BASE+b.f)}
+function goLatest(){leave('Reload the newest version?',(BASE||location.pathname)+'?r='+Date.now())}
+(function fillVer(){const v=$('verSel');const add=(val,t,sel)=>{const o=document.createElement('option');o.value=val;o.textContent=t;if(sel)o.selected=true;v.append(o)};
+ add('#cur','Build '+APP_BUILD+(BASE?' (older, viewing)':' (this one)'),true);if(BASE)add('#latest','Go to the newest version');
+ for(const b of BUILDS)if(b.n!==APP_BUILD)add(b.f,'Build '+b.n+' – '+b.t);
+ v.onchange=()=>{const x=v.value;v.value='#cur';if(x==='#cur')return;if(x==='#latest')goLatest();else goBuild(BUILDS.find(b=>b.f===x))}})();
+let newest=APP_BUILD;
+async function checkUpdate(manual){try{const r=await fetch(BASE+'version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('missing');const j=await r.json();newest=+j.build||APP_BUILD;
+  const newer=newest>APP_BUILD,b=$('btnRefresh');b.classList.toggle('upd',newer);b.title=newer?'Build '+newest+' is available. Click to load it.':'Check for a newer version';
+  if(manual)say('bld',newer?'Build '+newest+' is available (you have build '+APP_BUILD+').':'You are on the newest build ('+APP_BUILD+').');return newer}
+ catch(e){if(manual)say('bld','The update check only works on the website, not from a saved file on your computer.',true);return false}}
+$('btnRefresh').onclick=async()=>{if(await checkUpdate(true))goLatest()};
+checkUpdate(false);setInterval(()=>checkUpdate(false),600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+const SEP={sep:1};
+function menuDefs(){const hasS=selList().length>0,L=CS2layout.get(),ck=(v)=>v;return{
+ File:[{l:'New',a:newProject},{l:'Open…',k:CT+'O',a:openProject},
+  {l:'Open Recent',sub:recent.length?[...recent.map(r=>({l:r.name,a:()=>openRecent(r)})),SEP,{l:'Clear list',a:()=>{recent=[];kvSet('recent',[])}}]:[{l:'(empty)',dis:1}],dis:!FSA},
+  {l:'Revert',a:revertProject,dis:!curFile},SEP,
+  {l:'Save',k:CT+'S',a:()=>saveProject(false)},{l:'Save As…',k:CT+'Shift+S',a:()=>saveProject(true)},{l:'Choose Save Folder…',a:chooseFolder},SEP,
+  {l:'Import',sub:[{l:'Source terrain PNG…',a:()=>$('fSrc').click()},{l:'Base Heightmap PNG…',a:()=>$('fHM').click()},{l:'Base Worldmap PNG…',a:()=>$('fWM').click()}]},
+  {l:'Export',sub:[{l:'Heightmap.png',a:()=>$('bExpHM').click()},{l:'Worldmap.png',a:()=>$('bExpWM').click()},{l:'Both',a:()=>$('bExpBoth').click()}]}],
+ Edit:[{l:'Undo',k:CT+'Z',a:undo,dis:!hist.length},{l:'Redo',k:CT+'Shift+Z',a:redo,dis:!redoS.length},SEP,
+  {l:'Select All',k:CT+'A',a:selectAll,dis:!objs.length},{l:'Select None',k:'Alt+A',a:()=>selectObj(null),dis:!hasS},{l:'Invert Selection',k:CT+'I',a:invertSel,dis:!objs.length},SEP,
+  {l:'Duplicate',k:CT+'D',a:dupSel,dis:!hasS},{l:'Delete',k:'X',a:()=>$('oDel').click(),dis:!hasS},SEP,
+  {l:'Add Reference Object',sub:[{l:'Golden Gate Bridge',a:()=>addRef('ggb')},SEP,{l:'Remove all references',a:()=>{$('addB').value='clear';$('addB').onchange({target:$('addB')})},dis:!objs.some(o=>o.isRef)}]},SEP,
+  {l:'Tool: Move Objects',k:'G',ck:mode==='place',a:()=>setMode('place')},{l:'Tool: Marquee Select',k:'B',ck:mode==='marquee',a:()=>setMode('marquee')},{l:'Tool: Orbit / Pan',ck:mode==='orbit',a:()=>setMode('orbit')}],
+ Window:[{l:'Layout',sub:[{l:'Side by side',ck:L.orient==='cols',a:()=>CS2layout.setOrient('cols')},{l:'Top and bottom',ck:L.orient==='rows',a:()=>CS2layout.setOrient('rows')},{l:'Automatic (by window width)',ck:L.orient==='auto',a:()=>CS2layout.setOrient('auto')}]},
+  {l:'Show',sub:[{l:'Both windows',ck:L.view==='both',a:()=>CS2layout.setView('both')},{l:'Source only',ck:L.view==='src',a:()=>CS2layout.setView('src')},{l:'Builder only',ck:L.view==='bld',a:()=>CS2layout.setView('bld')}]},
+  {l:'Reset Layout',a:()=>CS2layout.reset()},SEP,
+  {l:'Builder View',sub:[{l:'3D',ck:viewMode==='3d',a:()=>setViewMode('3d')},{l:'2D',ck:viewMode==='2d',a:()=>setViewMode('2d')}]},
+  {l:'Frame Whole Map',k:'Home',a:()=>viewMode==='2d'?$('vFit').click():setView('world')},{l:'Frame Playable Area',a:()=>{if(viewMode==='3d')setView('play');else{v2.cx=v2.cy=WORLD/2;v2.mpd=PLAY/Math.min(bCv.width,bCv.height)/.92;refreshB()}}},SEP,
+  {l:'Toggle Fullscreen',k:'F11',a:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}],
+ Help:[{l:'Controls and Shortcuts',a:showControls},SEP,
+  {l:'Version History',sub:[{l:'Build '+APP_BUILD+' (this one)',ck:true},SEP,...BUILDS.map(b=>({l:'Build '+b.n+' – '+b.t,a:()=>goBuild(b)}))]},SEP,
+  {l:'About Terrain Editor',a:showAbout}]}}
+let panels=[],openName=null;
+function closeMenus(){panels.forEach(p=>p.remove());panels=[];openName=null;document.querySelectorAll('#menubar .mb').forEach(b=>b.classList.remove('open'))}
+function closeSubs(p){while(panels.length&&panels[panels.length-1]!==p){panels.pop().remove()}}
+function buildPanel(items,x,y){const p=document.createElement('div');p.className='menu';
+ for(const it of items){if(it.sep){const d=document.createElement('div');d.className='msep';p.append(d);continue}
+  const r=document.createElement('div');r.className='mi'+(it.dis?' dis':'');
+  r.innerHTML=`<span>${it.ck!==undefined?(it.ck?'✓ ':'  '):''}${escH(it.l)}</span><small>${it.sub?'▸':escH(it.k||'')}</small>`;
+  if(it.sub){r.onmouseenter=()=>{closeSubs(p);const b=r.getBoundingClientRect();buildPanel(it.sub,b.right-2,b.top-5)}}
+  else{r.onmouseenter=()=>closeSubs(p);r.onclick=()=>{closeMenus();it.a&&it.a()}}
+  p.append(r)}
+ document.body.append(p);panels.push(p);
+ const w=p.offsetWidth,h=p.offsetHeight,par=panels[panels.length-2];if(x+w>innerWidth-4)x=par&&panels.length>1&&x>par.getBoundingClientRect().left+10?par.getBoundingClientRect().left-w+2:Math.max(4,innerWidth-w-4);p.style.left=x+'px';p.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';return p}
+function openMenu(name,btn){closeMenus();openName=name;btn.classList.add('open');const r=btn.getBoundingClientRect();buildPanel(menuDefs()[name],r.left,r.bottom+1)}
+document.querySelectorAll('#menubar .mb').forEach(b=>{
+ b.addEventListener('click',()=>{openName===b.dataset.m?closeMenus():openMenu(b.dataset.m,b)});
+ b.addEventListener('mouseenter',()=>{if(openName&&openName!==b.dataset.m)openMenu(b.dataset.m,b)})});
+addEventListener('pointerdown',e=>{if(openName&&!e.target.closest('.menu')&&!e.target.closest('#menubar'))closeMenus()});
+addEventListener('blur',closeMenus);
+addEventListener('keydown',e=>{const inp=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if(e.key==='Escape'){closeMenus();$('modal').style.display='none'}
+ if(mod&&!e.altKey&&k==='o'){e.preventDefault();openProject();return}
+ if(inp||lassoPts)return;
+ if(mod&&((k==='z'&&e.shiftKey)||k==='y')){e.preventDefault();redo();return}
+ if(mod&&!e.altKey&&k==='a'){e.preventDefault();selectAll();return}
+ if(mod&&!e.altKey&&k==='i'){e.preventDefault();invertSel();return}
+ if(mod&&!e.altKey&&k==='d'){e.preventDefault();dupSel();return}
+ if(e.altKey&&!mod&&e.code==='KeyA'){e.preventDefault();selectObj(null);return}
+ if(!mod&&!e.altKey&&overB){if(k==='x')$('oDel').click();else if(k==='b')setMode('marquee');else if(k==='g')setMode('place');else if(e.key==='Home')viewMode==='2d'?$('vFit').click():setView('world')}});
+updTitle();
 
 // ---- init ----
 sizeCanvases();renderList();syncProps();$('bNew').click();
