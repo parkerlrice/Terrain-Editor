@@ -45,11 +45,12 @@ label.k{display:flex;gap:4px;align-items:center}
 
 #split.rows{cursor:row-resize}#split.rows::after{left:0;right:0;top:3px;bottom:3px}
 #menubar{display:flex;align-items:center;gap:2px;padding:0 8px;height:28px;background:#0f1418;border-bottom:1px solid #2c3743;flex:none;position:relative;z-index:40;user-select:none}
-#menubar .mb{background:none;border:none;border-radius:4px;padding:4px 11px;color:#cfe3f2;cursor:pointer;font:inherit}
-#menubar .mb:hover,#menubar .mb.open{background:#2a3b4b}
+#menubar .mb,#menubar .mbtn{background:none;border:none;border-radius:4px;padding:4px 11px;color:#cfe3f2;cursor:pointer;font:inherit}
+#menubar .mb:hover,#menubar .mb.open,#menubar .mbtn:hover{background:#2a3b4b}
 #menubar .brand{font-weight:600;color:#9cd;margin-right:10px;display:flex;gap:6px;align-items:center}
 #menubar .brand img{width:16px;height:16px;border-radius:3px}
-#mbTitle{margin-left:auto;color:#8a9bab}
+#mbTitle{margin-left:auto;color:#8a9bab;margin-right:10px}
+#menubar select{padding:2px 6px;font-size:11px;max-width:230px}#btnRefresh{margin-left:6px}#btnRefresh.upd{background:#8a4a10!important;box-shadow:0 0 0 1px #ff9020}
 .menu{position:fixed;z-index:60;min-width:240px;background:#171d23;border:1px solid #46586a;border-radius:6px;padding:4px;box-shadow:0 8px 24px #000b}
 .mi{display:flex;gap:22px;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
 .mi:hover{background:#2a4a63}.mi.dis{opacity:.4;pointer-events:none}.mi small{color:#8a9bab}
@@ -59,7 +60,7 @@ label.k{display:flex;gap:4px;align-items:center}
 #modal h3{margin:0 0 8px;color:#9cd;font-size:15px}#modal table{border-collapse:collapse;width:100%}#modal td{padding:3px 8px 3px 0;vertical-align:top}#modal td:first-child{color:#9cd;white-space:nowrap;width:1%}
 #modal h4{margin:12px 0 4px;color:#cfe3f2;font-size:12px}
 </style></head><body>
-<nav id="menubar"><span class="brand"><img alt="" src="data:image/png;base64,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">Terrain Editor</span><button class="mb" data-m="File">File</button><button class="mb" data-m="Edit">Edit</button><button class="mb" data-m="Window">Window</button><button class="mb" data-m="Help">Help</button><span id="mbTitle"></span></nav>
+<nav id="menubar"><span class="brand"><img alt="" src="data:image/png;base64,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">Terrain Editor</span><button class="mb" data-m="File">File</button><button class="mb" data-m="Edit">Edit</button><button class="mb" data-m="Window">Window</button><button class="mb" data-m="Help">Help</button><span id="mbTitle"></span><select id="verSel" title="Switch to another version"></select><button class="mbtn" id="btnRefresh" title="Check for a newer version">⟳ Refresh</button></nav>
 <div id="modal"><div></div></div>
 <div id="app">
 
@@ -906,12 +907,13 @@ $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 /* =====================================================================
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
-const APP_BUILD=10,BUILDS=[
+const APP_BUILD=11,BUILDS=[
+ {n:10,t:'Renamed Terrain Editor, new icon',f:'versions/build-10.html'},
  {n:9,t:'Menu bar, Redo, window layouts',f:'versions/build-9.html'},
  {n:8,t:'Save, Save as, Save folder, Ctrl+S',f:'versions/build-8.html'},
  {n:7,t:'Marquee select, multi-select, group move and rotate',f:'versions/build-7.html'},
  {n:6,t:'Golden Gate Bridge reference object',f:'versions/build-6.html'},
- {n:5,t:'WASD in the source window, tidier source toolbar',f:'versions/build-5.html'},];
+];
 const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let recent=[];
@@ -935,7 +937,21 @@ function showControls(){const R=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;sho
  +'<h4>Source window</h4><table>'+R('Left-drag','Paint with the brush (Brush) • click points (Lasso)')+R('Right/middle/Space-drag','Pan')+R('Scroll','Zoom')+R('W A S D','Pan (Shift = faster)')+R('Reference object','Drag to move, Shift + scroll to rotate, Del removes')+'</table>'
  +'<h4>Files</h4><table>'+R(CT+'S','Save')+R(CT+'Shift+S','Save as')+R(CT+'O','Open a project')+R('Home','Frame the whole map (mouse over the builder)')+'</table>')}
 function showAbout(){showModal(`<h3>Terrain Editor</h3><p>Build ${APP_BUILD}. Import terraining.com heightmaps, copy terrain into a flat map as editable objects, preview in 3D or 2D, and export <b>Heightmap.png</b> and <b>Worldmap.png</b> for the Cities: Skylines 2 map editor.</p><p class="dim">Everything runs in your browser. Nothing is uploaded anywhere.</p>`)}
-function goBuild(b){if(dirty&&!confirm('Open build '+b.n+'? Save first, because changes since your last save will be lost.'))return;location.href=b.f}
+const BASE=/\/versions\/[^/]*$/.test(location.pathname)?'../':'';
+function leave(msg,url){if(dirty&&!confirm(msg+' Save first, because changes since your last save will be lost. Continue?'))return false;dirty=false;location.href=url;return true}
+function goBuild(b){leave('Open build '+b.n+'?',BASE+b.f)}
+function goLatest(){leave('Reload the newest version?',(BASE||location.pathname)+'?r='+Date.now())}
+(function fillVer(){const v=$('verSel');const add=(val,t,sel)=>{const o=document.createElement('option');o.value=val;o.textContent=t;if(sel)o.selected=true;v.append(o)};
+ add('#cur','Build '+APP_BUILD+(BASE?' (older, viewing)':' (this one)'),true);if(BASE)add('#latest','Go to the newest version');
+ for(const b of BUILDS)if(b.n!==APP_BUILD)add(b.f,'Build '+b.n+' – '+b.t);
+ v.onchange=()=>{const x=v.value;v.value='#cur';if(x==='#cur')return;if(x==='#latest')goLatest();else goBuild(BUILDS.find(b=>b.f===x))}})();
+let newest=APP_BUILD;
+async function checkUpdate(manual){try{const r=await fetch(BASE+'version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('missing');const j=await r.json();newest=+j.build||APP_BUILD;
+  const newer=newest>APP_BUILD,b=$('btnRefresh');b.classList.toggle('upd',newer);b.title=newer?'Build '+newest+' is available. Click to load it.':'Check for a newer version';
+  if(manual)say('bld',newer?'Build '+newest+' is available (you have build '+APP_BUILD+').':'You are on the newest build ('+APP_BUILD+').');return newer}
+ catch(e){if(manual)say('bld','The update check only works on the website, not from a saved file on your computer.',true);return false}}
+$('btnRefresh').onclick=async()=>{if(await checkUpdate(true))goLatest()};
+checkUpdate(false);setInterval(()=>checkUpdate(false),600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 const SEP={sep:1};
 function menuDefs(){const hasS=selList().length>0,L=CS2layout.get(),ck=(v)=>v;return{
  File:[{l:'New',a:newProject},{l:'Open…',k:CT+'O',a:openProject},
