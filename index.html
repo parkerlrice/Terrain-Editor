@@ -919,12 +919,12 @@ $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 /* =====================================================================
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
-const APP_BUILD=13,BUILDS=[
+const APP_BUILD=14,BUILDS=[
+ {n:13,t:'Right-click menu and Object menu',f:'versions/build-13.html'},
  {n:12,t:'Object Repository (library and community shelf)',f:'versions/build-12.html'},
  {n:11,t:'Version dropdown and Refresh button',f:'versions/build-11.html'},
  {n:10,t:'Renamed Terrain Editor, new icon',f:'versions/build-10.html'},
  {n:9,t:'Menu bar, Redo, window layouts',f:'versions/build-9.html'},
- {n:8,t:'Save, Save as, Save folder, Ctrl+S',f:'versions/build-8.html'},
 ];
 const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));

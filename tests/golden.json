@@ -1,0 +1,34 @@
+{
+ "recorded_from_build": 13,
+ "scenes": {
+  "add_overlap": {
+   "hm": "13f3843ed4e20813ed4103fd0f174537617c7feb0ed8da76244398ed56016159",
+   "wm": "fd19ee864162695cd6df87d80ad98a79549c83518f3a955d79ca0ddbd36a9d28",
+   "hmMax": 774.42
+  },
+  "max_on_add": {
+   "hm": "185a50c6ed8e9febbf3c2deb46214855e515da7c079eba23a34931d6103c0574",
+   "wm": "341fed56c5fff4a99f22d4246871977e2180f7c9b0a1e9014a102c588b8c0056",
+   "hmMax": 760.96
+  },
+  "blend_on": {
+   "hm": "13f3843ed4e20813ed4103fd0f174537617c7feb0ed8da76244398ed56016159",
+   "wm": "fd19ee864162695cd6df87d80ad98a79549c83518f3a955d79ca0ddbd36a9d28",
+   "hmMax": 774.42
+  },
+  "ref_ignored": {
+   "hm": "13f3843ed4e20813ed4103fd0f174537617c7feb0ed8da76244398ed56016159",
+   "wm": "fd19ee864162695cd6df87d80ad98a79549c83518f3a955d79ca0ddbd36a9d28",
+   "hmMax": 774.42
+  },
+  "hidden_ignored": {
+   "hm": "13f3843ed4e20813ed4103fd0f174537617c7feb0ed8da76244398ed56016159",
+   "wm": "fd19ee864162695cd6df87d80ad98a79549c83518f3a955d79ca0ddbd36a9d28",
+   "hmMax": 774.42
+  }
+ },
+ "export_files": {
+  "Heightmap.png": "4c4cddb3e28d8011b7ef857f5d59a7737545d0421181bd0a1074be4e95e72d4f",
+  "Worldmap.png": "162e1ad6d8816cf111f56f56f3f2a87068947c551e65c2f6ee012c2fe89a3bef"
+ }
+}
