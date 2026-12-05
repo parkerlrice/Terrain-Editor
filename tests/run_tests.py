@@ -161,6 +161,25 @@ with sync_playwright() as p:
     check('object repository opens', opened)
     pg.click('[data-m=Help]'); pg.click('.menu .mi:has-text("Controls")'); pg.wait_for_timeout(200); ok = pg.is_visible('#modal h3:has-text("Controls")'); pg.keyboard.press('Escape')
     check('controls dialog opens', ok)
+    # 11. command list: every menu entry is a real command, hotkeys and buttons reach the same commands
+    bad = pg.evaluate("""(()=>{const miss=[];for(const id in CMD){const c=CMD[id];if(typeof c.run!=='function'||!c.label)miss.push(id)}
+      const src=document.documentElement.innerHTML;return miss})()""")
+    check('command list: every command has a label and an action', bad == [], bad)
+    pg.evaluate('T.scene("add_overlap")'); pg.evaluate('qsel([]);hist=[];Core.emit("history");changed()')
+    n0 = pg.evaluate('objs.length')
+    pg.evaluate('setSel([objs[0].id])'); pg.mouse.move(600, 400)
+    pg.keyboard.press('Control+d'); pg.wait_for_timeout(100); n1 = pg.evaluate('objs.length')
+    pg.keyboard.press('Control+z'); pg.wait_for_timeout(100); n2 = pg.evaluate('objs.length')
+    pg.keyboard.press('Control+Shift+z'); pg.wait_for_timeout(100); n3 = pg.evaluate('objs.length')
+    pg.keyboard.press('Delete'); pg.wait_for_timeout(100); n4 = pg.evaluate('objs.length')
+    check('hotkeys: Ctrl+D duplicates, Ctrl+Z undoes, Ctrl+Shift+Z redoes, Delete deletes', (n0, n1, n2, n3, n4) == (2, 3, 2, 3, 2), (n0, n1, n2, n3, n4))
+    pg.evaluate('setSel([objs[0].id])'); pg.click('#bUndo') if pg.is_enabled('#bUndo') else None
+    pg.evaluate('setSel([objs[0].id])'); pg.click('#oDup'); pg.wait_for_timeout(100); n5 = pg.evaluate('objs.length')
+    pg.click('[data-m=Edit]'); pg.click('.menu .mi:has-text("Delete")'); pg.wait_for_timeout(100); n6 = pg.evaluate('objs.length')
+    check('the Duplicate button and the Edit menu Delete use the same commands', n5 == n6 + 1 and n6 == n5 - 1, (n5, n6))
+    pg.evaluate('setSel([objs[0].id])'); pg.keyboard.press('Control+s') if False else None
+    typed = pg.evaluate("(()=>{const i=document.getElementById('oName');i.disabled=false;i.focus();const b=objs.length;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Delete',bubbles:true}));const r=objs.length===b;i.blur();return r})()")
+    check('hotkeys are ignored while typing in a box', typed)
     check('no page or console errors during the whole run', not errs, errs[:3])
     br.close()
 

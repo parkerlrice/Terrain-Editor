@@ -22,8 +22,7 @@ async function saveProject(asNew){
  try{const b=await buildProject();await writeTo(h,b);curFile=h;setDirty(false);addRecent(h);whereLabel();
   say('bld','Saved '+h.name+(saveDir?' in '+saveDir.name:'')+' ('+(b.size/1048576).toFixed(1)+' MB) at '+new Date().toLocaleTimeString()+'.')}
  catch(e){say('bld','Could not save: '+e.message,true)}}
-$('bSave').onclick=()=>saveProject(false);$('bSaveAs').onclick=()=>saveProject(true);$('bFolder').onclick=chooseFolder;
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(e.shiftKey)}});
+$('bSave').onclick=()=>runCmd('file.save');$('bSaveAs').onclick=()=>runCmd('file.saveAs');$('bFolder').onclick=()=>runCmd('file.chooseFolder');
 document.querySelector('label.b:has(#fProj)').addEventListener('click',async e=>{
  if(!window.showOpenFilePicker)return;e.preventDefault();
  try{const[h]=await showOpenFilePicker({id:'cs2saves',startIn:saveDir||'desktop',types:PTYPES});const f=await h.getFile();await loadProject(f);curFile=h;addRecent(h);whereLabel()}

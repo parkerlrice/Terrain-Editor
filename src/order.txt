@@ -23,6 +23,7 @@ ui/10-builder-2d.js
 ui/11-builder-3d-picking.js
 ui/12-layout-split.js
 ui/13-info-icons.js
+ui/13a-commands.js
 ui/14-menu-bar.js
 ui/15-object-repository.js
 ui/16-init.js

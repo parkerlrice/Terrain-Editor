@@ -6,7 +6,7 @@ function updateCtl(){try{ctl.mouseButtons.RIGHT=(mode==='place'&&selList().lengt
 Core.on('objects',()=>{renderList();syncProps();refreshB()});
 Core.on('layers',()=>refreshB());
 Core.on('history',()=>{$('bUndo').disabled=!hist.length;$('bRedo').disabled=!redoS.length});
-$('bUndo').onclick=undo;$('bRedo').onclick=redo;
+$('bUndo').onclick=()=>runCmd('edit.undo');$('bRedo').onclick=()=>runCmd('edit.redo');
 function addRefHere(type){return viewMode==='2d'?addRef(type,v2.cx,v2.cy):addRef(type)}
 const objSub=o=>o.isRef?'scale ref':'+'+Math.round(o.piece.peak*o.P.hs)+' m'+(o.mode==='max'?' \u2191':'');
 function renderList(){const L=$('objList');L.innerHTML='';
@@ -40,12 +40,8 @@ $('oName').oninput=e=>{const o=selObj();if(!o)return;touch();o.name=e.target.val
 ['rot','scl','hsl'].forEach(i=>$(i).oninput=()=>{const sl=selList();syncSliderLabels();if(sl.length>1){if(i==='rot'){touch();const g=rotItems(sl);applyRot(g.items,g.px,g.py,(+$('rot').value-grpLast)*Math.PI/180)}grpLast=+$('rot').value;refreshB();return}const o=selObj();if(!o)return;touch();o.P.rot=$('rot').value*Math.PI/180;o.P.scale=$('scl').value/100;o.P.hs=$('hsl').value/100;syncProps();refreshB()});
 $('oMode').onchange=e=>{const o=selObj();if(!o)return;pushHist();o.mode=e.target.value;if(o.mode==='max'&&!o.levelSet)o.level=Math.round(terrainUnder(o));syncProps();renderList();refreshB()};
 $('oLevel').oninput=e=>{const o=selObj();if(!o||e.target.value==='')return;touch();o.level=+e.target.value;o.levelSet=true;syncProps();refreshB()};
-$('oDup').onclick=dupSel;
-$('oDel').onclick=deleteSel;
-addEventListener('keydown',e=>{if(lassoPts||(overS&&selSrcRef)||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(e.key==='Delete'||e.key==='Backspace'){$('oDel').click();e.preventDefault()}
- else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){undo();e.preventDefault()}
- else if(e.key==='Escape'&&(mode==='place'||mode==='marquee'))selectObj(null)});
+$('oDup').onclick=()=>runCmd('edit.duplicate');
+$('oDel').onclick=()=>runCmd('edit.delete');
 $('addB').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
- if(v==='clear'){clearRefs();return}
+ if(v==='clear'){runCmd('edit.removeReferences');return}
  addRefHere(v)};

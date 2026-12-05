@@ -2,13 +2,12 @@
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
 const APP_BUILD=@@BUILD@@,BUILDS=[
+ {n:16,t:'Core separated from interface',f:'versions/build-16.html'},
  {n:15,t:'Source split into files',f:'versions/build-15.html'},
  {n:14,t:'Safety-net tests',f:'versions/build-14.html'},
  {n:13,t:'Right-click menu and Object menu',f:'versions/build-13.html'},
  {n:12,t:'Object Repository (library and community shelf)',f:'versions/build-12.html'},
- {n:11,t:'Version dropdown and Refresh button',f:'versions/build-11.html'},
 ];
-const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let recent=[];
 async function addRecent(h){recent=[{name:h.name,h},...recent.filter(r=>r.name!==h.name)].slice(0,5);await kvSet('recent',recent);}
@@ -47,35 +46,34 @@ async function checkUpdate(manual){try{const r=await fetch(BASE+'version.json?'+
 $('btnRefresh').onclick=async()=>{if(await checkUpdate(true))goLatest()};
 checkUpdate(false);setInterval(()=>checkUpdate(false),600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 const SEP={sep:1};
-function menuDefs(){const hasS=selList().length>0,L=CS2layout.get(),ck=(v)=>v;return{
- File:[{l:'New',a:newProject},{l:'Open…',k:CT+'O',a:openProject},
+function menuDefs(){return{
+ File:[mi('file.new'),mi('file.open'),
   {l:'Open Recent',sub:recent.length?[...recent.map(r=>({l:r.name,a:()=>openRecent(r)})),SEP,{l:'Clear list',a:()=>{recent=[];kvSet('recent',[])}}]:[{l:'(empty)',dis:1}],dis:!FSA},
-  {l:'Revert',a:revertProject,dis:!curFile},SEP,{l:'Object Repository\u2026',a:()=>openRepo()},SEP,
-  {l:'Save',k:CT+'S',a:()=>saveProject(false)},{l:'Save As…',k:CT+'Shift+S',a:()=>saveProject(true)},{l:'Choose Save Folder…',a:chooseFolder},SEP,
-  {l:'Import',sub:[{l:'Source terrain PNG…',a:()=>$('fSrc').click()},{l:'Base Heightmap PNG…',a:()=>$('fHM').click()},{l:'Base Worldmap PNG…',a:()=>$('fWM').click()}]},
-  {l:'Export',sub:[{l:'Heightmap.png',a:()=>$('bExpHM').click()},{l:'Worldmap.png',a:()=>$('bExpWM').click()},{l:'Both',a:()=>$('bExpBoth').click()}]}],
- Edit:[{l:'Undo',k:CT+'Z',a:undo,dis:!hist.length},{l:'Redo',k:CT+'Shift+Z',a:redo,dis:!redoS.length},SEP,
-  {l:'Select All',k:CT+'A',a:selectAll,dis:!objs.length},{l:'Select None',k:'Alt+A',a:()=>selectObj(null),dis:!hasS},{l:'Invert Selection',k:CT+'I',a:invertSel,dis:!objs.length},SEP,
-  {l:'Duplicate',k:CT+'D',a:dupSel,dis:!hasS},{l:'Delete',k:'X',a:()=>$('oDel').click(),dis:!hasS},SEP,
-  {l:'Add Reference Object',sub:[{l:'Golden Gate Bridge',a:()=>addRefHere('ggb')},SEP,{l:'Remove all references',a:()=>{$('addB').value='clear';$('addB').onchange({target:$('addB')})},dis:!objs.some(o=>o.isRef)}]},SEP,
-  {l:'Tool: Move Objects',k:'G',ck:mode==='place',a:()=>setMode('place')},{l:'Tool: Marquee Select',k:'B',ck:mode==='marquee',a:()=>setMode('marquee')},{l:'Tool: Orbit / Pan',ck:mode==='orbit',a:()=>setMode('orbit')}],
- Window:[{l:'Layout',sub:[{l:'Side by side',ck:L.orient==='cols',a:()=>CS2layout.setOrient('cols')},{l:'Top and bottom',ck:L.orient==='rows',a:()=>CS2layout.setOrient('rows')},{l:'Automatic (by window width)',ck:L.orient==='auto',a:()=>CS2layout.setOrient('auto')}]},
-  {l:'Show',sub:[{l:'Both windows',ck:L.view==='both',a:()=>CS2layout.setView('both')},{l:'Source only',ck:L.view==='src',a:()=>CS2layout.setView('src')},{l:'Builder only',ck:L.view==='bld',a:()=>CS2layout.setView('bld')}]},
-  {l:'Reset Layout',a:()=>CS2layout.reset()},SEP,
-  {l:'Builder View',sub:[{l:'3D',ck:viewMode==='3d',a:()=>setViewMode('3d')},{l:'2D',ck:viewMode==='2d',a:()=>setViewMode('2d')}]},
-  {l:'Frame Whole Map',k:'Home',a:()=>viewMode==='2d'?$('vFit').click():setView('world')},{l:'Frame Playable Area',a:()=>{if(viewMode==='3d')setView('play');else{v2.cx=v2.cy=WORLD/2;v2.mpd=PLAY/Math.min(bCv.width,bCv.height)/.92;refreshB()}}},SEP,
-  {l:'Toggle Fullscreen',k:'F11',a:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}],
+  mi('file.revert'),SEP,mi('file.repository'),SEP,
+  mi('file.save'),mi('file.saveAs'),mi('file.chooseFolder'),SEP,
+  {l:'Import',sub:[mi('file.importSource'),mi('file.importHeightmap'),mi('file.importWorldmap')]},
+  {l:'Export',sub:[mi('file.exportHeightmap'),mi('file.exportWorldmap'),mi('file.exportBoth')]}],
+ Edit:[mi('edit.undo'),mi('edit.redo'),SEP,
+  mi('edit.selectAll'),mi('edit.selectNone'),mi('edit.invertSelection'),SEP,
+  mi('edit.duplicate'),mi('edit.delete'),SEP,
+  {l:'Add Reference Object',sub:[mi('edit.addReferenceGGB'),SEP,mi('edit.removeReferences')]},SEP,
+  mi('tool.move'),mi('tool.marquee'),mi('tool.orbit')],
+ Window:[{l:'Layout',sub:[mi('window.layoutColumns'),mi('window.layoutRows'),mi('window.layoutAuto')]},
+  {l:'Show',sub:[mi('window.showBoth'),mi('window.showSource'),mi('window.showBuilder')]},
+  mi('window.resetLayout'),SEP,
+  {l:'Builder View',sub:[mi('view.3d'),mi('view.2d')]},
+  mi('view.frameWorld'),mi('view.framePlayable'),SEP,
+  mi('window.fullscreen')],
  Object:objectItems(),
- Help:[{l:'Controls and Shortcuts',a:showControls},SEP,
+ Help:[mi('help.controls'),SEP,
   {l:'Version History',sub:[{l:'Build '+APP_BUILD+' (this one)',ck:true},SEP,...BUILDS.map(b=>({l:'Build '+b.n+' – '+b.t,a:()=>goBuild(b)}))]},SEP,
-  {l:'About Terrain Editor',a:showAbout}]}}
+  mi('help.about')]}}
 
 function saveObjToLibrary(){if(!selList().length)return;openRepo('mine');saveForm()}
 function toggleHide(){const L=selList(),show=!L.every(o=>o.visible);if(!L.length)return;pushHist();for(const o of L)o.visible=show;renderList();syncProps();refreshB()}
 function frameSel(){const L=selList();if(!L.length)return;const cx=L.reduce((a,o)=>a+o.P.x,0)/L.length,cy=L.reduce((a,o)=>a+o.P.y,0)/L.length;
  if(viewMode==='2d'){v2.cx=cx;v2.cy=cy;refreshB()}else{const k=100/WORLD,t=new THREE.Vector3(cx*k-50,elevAt(cx,cy).h*upm(),cy*k-50),d=t.clone().sub(ctl.target);cam.position.add(d);ctl.target.copy(t)}}
-function objectItems(){const L=selList(),allVis=L.every(o=>o.visible);return[{l:'Save Object to Library…',a:saveObjToLibrary},SEP,
- {l:'Duplicate',k:CT+'D',a:dupSel},{l:allVis?'Hide':'Show',a:toggleHide},{l:'Frame Selected',a:frameSel},SEP,{l:'Delete',k:'X',a:()=>$('oDel').click()}]}
+function objectItems(){return[mi('object.saveToLibrary'),SEP,mi('edit.duplicate',{dis:0}),mi('object.toggleHide'),mi('object.frame'),SEP,mi('edit.delete',{dis:0})]}
 function updObjMenu(){const on=selList().length>0,b=$('mbObject');b.style.display=on?'':'none';if(!on&&openName==='Object')closeMenus()}
 let ctxOpen=false,rcl=null;
 function showContext(x,y){closeMenus();ctxOpen=true;buildPanel(objectItems(),x,y)}
@@ -100,16 +98,6 @@ document.querySelectorAll('#menubar .mb').forEach(b=>{
  b.addEventListener('mouseenter',()=>{if(openName&&openName!==b.dataset.m)openMenu(b.dataset.m,b)})});
 addEventListener('pointerdown',e=>{if((openName||ctxOpen)&&!e.target.closest('.menu')&&!(openName&&e.target.closest('#menubar')))closeMenus()});
 addEventListener('blur',closeMenus);
-addEventListener('keydown',e=>{const inp=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
- if(e.key==='Escape'){closeMenus();$('modal').style.display='none'}
- if(mod&&!e.altKey&&k==='o'){e.preventDefault();openProject();return}
- if(inp||lassoPts)return;
- if(mod&&((k==='z'&&e.shiftKey)||k==='y')){e.preventDefault();redo();return}
- if(mod&&!e.altKey&&k==='a'){e.preventDefault();selectAll();return}
- if(mod&&!e.altKey&&k==='i'){e.preventDefault();invertSel();return}
- if(mod&&!e.altKey&&k==='d'){e.preventDefault();dupSel();return}
- if(e.altKey&&!mod&&e.code==='KeyA'){e.preventDefault();selectObj(null);return}
- if(!mod&&!e.altKey&&overB){if(k==='x')$('oDel').click();else if(k==='b')setMode('marquee');else if(k==='g')setMode('place');else if(e.key==='Home')viewMode==='2d'?$('vFit').click():setView('world')}});
 updTitle();
 
 

@@ -82,5 +82,5 @@ function saveForm(){const L=selList();const box=$('modal').firstElementChild;box
 {const inp=document.createElement('input');inp.type='file';inp.id='fTobj';inp.accept='.tobj';inp.multiple=true;inp.hidden=true;document.body.append(inp);
  inp.onchange=async()=>{const fs=[...inp.files];inp.value='';let n=0;for(const f of fs){try{const buf=await f.arrayBuffer(),p=await parseTobj(buf);await libAdd(new Uint8Array(buf),{...p.meta,title:p.meta.title||f.name.replace(/\.tobj$/i,'')});n++}catch(e){say('bld','Could not import '+f.name+': '+e.message,true)}}
   if(n){say('bld','Imported '+n+' object'+(n===1?'':'s')+' into your library.');repoTab='mine';openRepo()}}}
-$('btnRepo').onclick=()=>openRepo();
+$('btnRepo').onclick=()=>runCmd('file.repository');
 

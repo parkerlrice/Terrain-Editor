@@ -19,3 +19,6 @@ Settings the core needs live in the `CFG` object (ground, blendKm, autoBlend, bS
 - `python build.py --check` - is `index.html` up to date with the sources?
 - `python tests/run_tests.py --html index.html` - full browser tests
 - `node tests/core_test.js` - runs the core alone in Node (also fails if core code touches the page)
+
+## Commands (Milestone 4)
+`src/ui/13a-commands.js` is the one list of everything the user can do. Each command has a name like `edit.undo`, a label, an optional shortcut, and what it does. Menus, buttons, hotkeys and the right-click menu all call `runCmd('name')`. To change a shortcut or a menu label, change it in that file. Tool gestures (dragging, space-to-pan, W/A/S/D camera, lasso keys) are not commands; they live with their tools.

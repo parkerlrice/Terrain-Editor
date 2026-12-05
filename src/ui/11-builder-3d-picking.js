@@ -20,12 +20,12 @@ el.addEventListener('pointermove',e=>{
  if(e.buttons)return;const p=pickTerrain(e);if(p)hoverMsg(p.wx,p.wy)});
 function setMode(m){mode=m;ctl.mouseButtons.LEFT=(m==='orbit')?THREE.MOUSE.ROTATE:-1;$('mOrbit').textContent=viewMode==='2d'?'Pan':'Orbit';bOv.style.cursor=m==='place'?'move':m==='marquee'?'crosshair':'grab';
  $('mOrbit').classList.toggle('on',m==='orbit');$('mPlace').classList.toggle('on',m==='place');$('mMarq').classList.toggle('on',m==='marquee');el.style.cursor=m==='place'?'move':m==='marquee'?'crosshair':'default';updateCtl()}
-$('mOrbit').onclick=()=>setMode('orbit');$('mPlace').onclick=()=>setMode('place');$('mMarq').onclick=()=>setMode('marquee');
+$('mOrbit').onclick=()=>runCmd('tool.orbit');$('mPlace').onclick=()=>runCmd('tool.move');$('mMarq').onclick=()=>runCmd('tool.marquee');
 ['ex','cmax','tintObj'].forEach(i=>$(i).oninput=refreshB);
 function setView(w){ctl.target.set(0,0,0);if(w==='world')cam.position.set(0,75,95);else{cam.position.set(0,22,28)}ctl.update()}
 function setViewMode(m){viewMode=m;const d2=m==='2d';el.style.display=d2?'none':'';bCv.style.display=bOv.style.display=d2?'block':'none';
  $('g3d').style.display=$('g3dv').style.display=d2?'none':'';$('g2d').style.display=d2?'':'none';
  $('v3d').classList.toggle('on',!d2);$('v2d').classList.toggle('on',d2);setMode(mode);if(d2&&!v2.fit)fit2D();refreshB()}
-$('v3d').onclick=()=>setViewMode('3d');$('v2d').onclick=()=>setViewMode('2d');$('bcint').oninput=refreshB;$('vFit').onclick=()=>{fit2D();refreshB()};
+$('v3d').onclick=()=>runCmd('view.3d');$('v2d').onclick=()=>runCmd('view.2d');$('bcint').oninput=refreshB;$('vFit').onclick=()=>runCmd('view.frameWorld');
 $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 
