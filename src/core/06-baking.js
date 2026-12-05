@@ -34,7 +34,7 @@ function syncWM(b,hm,wm){hm=hm||HM;wm=wm||WM; // world-map pixels inside the pla
   for(let dy=0;dy<4;dy++){const r=(bb+dy)*N+a;s+=hm[r]+hm[r+1]+hm[r+2]+hm[r+3]}wm[j*N+i]=s/16}}
 const FULLPLAY={i0:PX0,i1:PX0+PXN-1,j0:PX0,j1:PX0+PXN-1};
 function ringBounds(Wp){return{i0:Math.max(0,PX0-Wp),i1:Math.min(N-1,PX0+PXN-1+Wp),j0:Math.max(0,PX0-Wp),j1:Math.min(N-1,PX0+PXN-1+Wp)}}
-function blendEdge(km,wm){wm=wm||WM;const top=+$('bScale').value||4096;
+function blendEdge(km,wm){wm=wm||WM;const top=CFG.bScale||4096;
  const Wp=Math.max(1,Math.round(km*1000/MPP_W)),lo=PX0,hi=PX0+PXN-1,b=ringBounds(Wp),w=b.i1-b.i0+1,h=b.j1-b.j0+1,tmp=new Float32Array(w*h);
  for(let y=b.j0;y<=b.j1;y++)for(let x=b.i0;x<=b.i1;x++){
   if(x>=lo&&x<=hi&&y>=lo&&y<=hi)continue;
@@ -47,5 +47,5 @@ function bake(){const hm=HM.slice(),wm=WM.slice(),vis=objs.filter(o=>o.visible&&
   if(bH)addPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false);if(bW)addPiece(wm,0,MPP_W,o.piece,o.P,bW,true)}
  for(const o of vis){if(o.mode!=='max')continue;const bH=pieceBounds(o.piece,o.P,OFF,MPP_H,N),bW=pieceBounds(o.piece,o.P,0,MPP_W,N);
   if(bH)maxPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false,o.level||0);if(bW)maxPiece(wm,0,MPP_W,o.piece,o.P,bW,true,o.level||0)}
- syncWM(FULLPLAY,hm,wm);if($('autoBlend').checked)blendEdge(+$('blendKm').value||3,wm);return{hm,wm}}
+ syncWM(FULLPLAY,hm,wm);if(CFG.autoBlend)blendEdge(CFG.blendKm||3,wm);return{hm,wm}}
 

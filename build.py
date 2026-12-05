@@ -8,8 +8,8 @@ def rd(p):
     return open(os.path.join(R, p), encoding='utf-8', newline='').read()
 def build():
     build_no = rd('src/version.txt').strip()
-    order = [l.strip() for l in rd('src/js/_order.txt').split('\n') if l.strip()]
-    js = ''.join(rd('src/js/' + n) for n in order).replace('@@BUILD@@', build_no)
+    order = [l.strip() for l in rd('src/order.txt').split('\n') if l.strip()]
+    js = ''.join(rd('src/' + n) for n in order).replace('@@BUILD@@', build_no)
     return build_no, rd('src/template.html').replace('@@CSS@@\n', rd('src/style.css')).replace('@@JS@@\n', js)
 if __name__ == '__main__':
     n, html = build()

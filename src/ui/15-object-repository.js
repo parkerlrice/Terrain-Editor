@@ -8,19 +8,6 @@ const idbDel=async k=>{const d=await idb();return new Promise((res,rej)=>{const 
 let libIdx=[],repoTab='mine',repoQ='',commList=null,commErr='';
 (async()=>{libIdx=(await kvGet('libIndex'))||[]})();
 const safeName=t=>(String(t).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)||'object');
-const u8buf=u=>u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);
-async function buildTobj(list,meta){const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
- const cx=list.reduce((a,o)=>a+o.P.x,0)/list.length,cy=list.reduce((a,o)=>a+o.P.y,0)/list.length,objsH=[];
- for(const o of list){const P={dx:o.P.x-cx,dy:o.P.y-cy,rot:o.P.rot,scale:o.P.scale,hs:o.P.hs};
-  if(o.isRef){objsH.push({isRef:true,ref:o.ref,name:o.name,P,level:o.level||0});continue}
-  const pc=o.piece,lv=pc.lv[0];objsH.push({name:o.name,mode:o.mode||'add',level:o.level||0,P,piece:{w:pc.w,h:pc.h,mpp:pc.mpp,peak:pc.peak,baseElev:pc.baseElev,blob:add(await packFloats(lv.d)),mblob:lv.m?add(await packFloats(lv.m)):null}})}
- let off=0;const hdr={app:'TerrainEditor',kind:'object',version:1,meta,objects:objsH,blobs:blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r})};
- const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([84,79,66,74,48,48,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
- return new Uint8Array(await new Blob([pre,hj,...blobs]).arrayBuffer())}
-async function parseTobj(buf){const u=new Uint8Array(buf);if(String.fromCharCode(...u.subarray(0,8))!=='TOBJ0001')throw new Error('this is not a Terrain Editor object file');
- const hl=new DataView(buf).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len),out=[];
- for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])out.push(o);continue}out.push({...o,d:await unpackFloats(blob(o.piece.blob)),m:o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null})}
- return{meta:hdr.meta||{},objs:out}}
 function makeThumb(list){const T=112,cv=document.createElement('canvas');cv.width=cv.height=T;const g=cv.getContext('2d');g.fillStyle='#16221d';g.fillRect(0,0,T,T);
  const ts=list.filter(o=>!o.isRef);
  if(ts.length){const cx=ts.reduce((a,o)=>a+o.P.x,0)/ts.length,cy=ts.reduce((a,o)=>a+o.P.y,0)/ts.length;let r=1;
@@ -39,13 +26,7 @@ function makeThumb(list){const T=112,cv=document.createElement('canvas');cv.widt
 async function libAdd(u8,meta){const id=meta.id||('i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));meta={...meta,id};
  await idbPut('lib:'+id,u8);libIdx=[meta,...libIdx.filter(m=>m.id!==id)];await idbPut('libIndex',libIdx);return meta}
 async function libDel(id){await idbDel('lib:'+id);libIdx=libIdx.filter(m=>m.id!==id);await idbPut('libIndex',libIdx)}
-function insertParsed(p){const cx=viewMode==='2d'?v2.cx:WORLD/2,cy=viewMode==='2d'?v2.cy:WORLD/2;pushHist();const ids=[];
- for(const sp of p.objs){const P={x:cx+sp.P.dx,y:cy+sp.P.dy,rot:sp.P.rot||0,scale:sp.P.scale||1,hs:sp.P.hs||1};
-  const o=sp.isRef?{id:nextId++,name:sp.name,isRef:true,ref:sp.ref,piece:null,visible:true,mode:'add',level:0,levelSet:true,P}
-   :{id:nextId++,name:sp.name,piece:{w:sp.piece.w,h:sp.piece.h,mpp:sp.piece.mpp,peak:sp.piece.peak,baseElev:sp.piece.baseElev,lv:pieceLevels(sp.piece.w,sp.piece.h,sp.d,sp.m)},visible:true,mode:sp.mode||'add',level:0,levelSet:false,P};
-  objs.push(o);if(sp.isRef||o.mode==='max')o.level=Math.round(terrainUnder(o));ids.push(o.id)}
- qsel(ids);renderList();syncProps();refreshB();$('modal').style.display='none';
- say('bld',`Inserted "${p.meta.title||'object'}" (${ids.length} object${ids.length===1?'':'s'}) at the centre of the view. Switch on Move objects to place it.`)}
+function insertHere(p){insertParsed(p,...(viewMode==='2d'?[v2.cx,v2.cy]:[]));$('modal').style.display='none'}
 function ce(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function repoCard(meta,acts){const c=ce('div','rcard');const img=ce('img');img.alt='';if(/^data:image\/(jpeg|png);base64,/.test(meta.thumb||''))img.src=meta.thumb;c.append(img,ce('div','t',meta.title||'Untitled'));
  if(meta.author)c.append(ce('div','m','by '+meta.author));
@@ -69,7 +50,7 @@ async function renderRepo(){const box=$('modal').firstElementChild;box.innerHTML
  function match(x){const t=repoQ.trim().toLowerCase();return!t||[x.title,x.author,x.description,...(x.tags||[])].join(' ').toLowerCase().includes(t)}
  async function fillGrid(){grid.innerHTML='';
   if(repoTab==='mine'){const L=libIdx.filter(match);if(!L.length)grid.append(ce('div','rempty',libIdx.length?'Nothing matches that search.':'Your library is empty. Select objects in the builder and press “Save selection…”, or import a file.'));
-   for(const x of L)grid.append(repoCard(x,[['Insert',async()=>{const u=await idbGet('lib:'+x.id);if(!u)throw new Error('That item is missing from storage.');insertParsed(await parseTobj(u8buf(u)))}],
+   for(const x of L)grid.append(repoCard(x,[['Insert',async()=>{const u=await idbGet('lib:'+x.id);if(!u)throw new Error('That item is missing from storage.');insertHere(await parseTobj(u8buf(u)))}],
     ['Export',async()=>{const u=await idbGet('lib:'+x.id);download(new Blob([u]),safeName(x.title)+'.tobj')}],
     ['Delete',async()=>{if(!confirm('Delete "'+x.title+'" from your library?'))return;await libDel(x.id);renderRepo()}]]))}
   else{if(commList===null){grid.append(ce('div','rempty','Loading the community shelf…'));
@@ -79,7 +60,7 @@ async function renderRepo(){const box=$('modal').firstElementChild;box.innerHTML
    if(commErr)grid.append(ce('div','rempty',commErr));
    else if(!commList.length)grid.append(ce('div','rempty','The shelf is empty for now.'));
    const get=async x=>{const r=await fetch(BASE+x.file+'?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Could not download '+x.title);return await r.arrayBuffer()};
-   for(const x of commList.filter(match))grid.append(repoCard(x,[['Insert',async()=>insertParsed(await parseTobj(await get(x)))],
+   for(const x of commList.filter(match))grid.append(repoCard(x,[['Insert',async()=>insertHere(await parseTobj(await get(x)))],
     ['Save to my library',async()=>{const buf=await get(x),p=await parseTobj(buf);await libAdd(new Uint8Array(buf),{...p.meta,id:x.id||p.meta.id});say('bld','Saved "'+x.title+'" to your library.');renderRepo()}]]))}}
  fillGrid()}
 function saveForm(){const L=selList();const box=$('modal').firstElementChild;box.innerHTML='';box.append(ce('h3',null,'Save selection to library'));

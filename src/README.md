@@ -4,8 +4,18 @@
 
 - `template.html` - page markup (menu bar, windows, modal) with two placeholders for CSS and JS
 - `style.css` - all styling
-- `js/NN-name.js` - the program, in order (listed in `js/_order.txt`). They are joined into one script, so they share globals.
+- `core/` - the logic: terrain maths, objects, selection, undo/redo, project and object files, base layers, export. **Never touches the page** (no `$()`, `document`, `window`). Talks to the interface only through the events below.
+- `ui/` - everything that touches the screen: panels, menus, canvases, 3D view, dialogs, file pickers. Calls core functions and listens to core events.
+- `order.txt` - the order the files are joined in (core first, then ui)
 - `version.txt` - the build number (also written to `version.json`)
 
-`python build.py --check` says whether `index.html` matches the sources.
-After building, run `python tests/run_tests.py --html index.html`.
+## How the interface hears from the core
+`Core.on(name, fn)` / `Core.emit(name, ...)`:
+`status` (message for the status line), `objects` (list or selection changed), `layers` (base terrain changed), `history` (undo/redo changed), `dirty` (unsaved flag changed), `settings` (core changed some settings).
+
+Settings the core needs live in the `CFG` object (ground, blendKm, autoBlend, bScale, incBase, cmax, ex, bcint); the interface keeps it in step with the input boxes.
+
+## Checks
+- `python build.py --check` - is `index.html` up to date with the sources?
+- `python tests/run_tests.py --html index.html` - full browser tests
+- `node tests/core_test.js` - runs the core alone in Node (also fails if core code touches the page)

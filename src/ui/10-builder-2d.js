@@ -84,8 +84,6 @@ bOv.addEventListener('wheel',e=>{e.preventDefault();const{wx,wy}=o2w(e);
 function resizeB(){const w=bldBox.clientWidth,h=bldBox.clientHeight;if(!w||!h)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
  bCv.width=bOv.width=w;bCv.height=bOv.height=h;bImg=null;if(!v2.fit)fit2D();if(viewMode==='2d')refreshB()}
 new ResizeObserver(resizeB).observe(bldBox);resizeB();
-function bl(a,fx,fy){const x=clamp(fx,0,N-1.001),y=clamp(fy,0,N-1.001),i=x|0,j=y|0,tx=x-i,ty=y-j,k=j*N+i;
- return(a[k]*(1-tx)+a[k+1]*tx)*(1-ty)+(a[k+N]*(1-tx)+a[k+N+1]*tx)*ty}
 const upm=()=>100/WORLD*(+$('ex').value/100);
 let bPend=false;function refreshB(){if(bPend)return;bPend=true;requestAnimationFrame(()=>{bPend=false;viewMode==='3d'?drawB():draw2D()})}
 

@@ -27,3 +27,7 @@ Only re-record them on purpose, for example after a deliberate change to the ter
 
 A failing "export maths" or "exported PNG pixels" line means the terrain that would be exported has
 changed. Either that is a bug, or it is a deliberate change that needs a new reference.
+
+
+## Core-only test (Milestone 3)
+`node tests/core_test.js` loads only `src/core` into Node (no browser, no page) and checks the golden scenes, project save/load, undo/redo and PNG encode/decode. It also fails if any core file mentions the page (`$(`, `document.`, `window.`, `THREE`...). `tests/harness.js` holds the shared test helpers.

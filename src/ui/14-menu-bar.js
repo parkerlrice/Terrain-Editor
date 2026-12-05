@@ -2,11 +2,11 @@
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
 const APP_BUILD=@@BUILD@@,BUILDS=[
+ {n:15,t:'Source split into files',f:'versions/build-15.html'},
  {n:14,t:'Safety-net tests',f:'versions/build-14.html'},
  {n:13,t:'Right-click menu and Object menu',f:'versions/build-13.html'},
  {n:12,t:'Object Repository (library and community shelf)',f:'versions/build-12.html'},
  {n:11,t:'Version dropdown and Refresh button',f:'versions/build-11.html'},
- {n:10,t:'Renamed Terrain Editor, new icon',f:'versions/build-10.html'},
 ];
 const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -17,7 +17,7 @@ async function openRecent(r){try{if(await r.h.queryPermission({mode:'read'})!=='
   const f=await r.h.getFile();await loadProject(f);curFile=r.h;addRecent(r.h);whereLabel()}catch(e){say('bld','Could not open '+r.name+': '+e.message,true)}}
 function openProject(){document.querySelector('label.b:has(#fProj)').click()}
 function newProject(){if(dirty&&!confirm('Start a new project? Changes since your last save will be lost.'))return;
- objs=[];hist=[];redoS=[];qsel([]);curFile=null;$('bUndo').disabled=true;$('bRedo').disabled=true;$('bNew').click();renderList();syncProps();refreshB();dirty=false;whereLabel();say('bld','New project: flat map, no objects.')}
+ curFile=null;clearProject();whereLabel()}
 async function revertProject(){if(!curFile)return;if(dirty&&!confirm('Reload the saved file? Changes since your last save will be lost.'))return;
  try{await loadProject(await curFile.getFile())}catch(e){say('bld','Could not reload: '+e.message,true)}}
 function updTitle(){const n=curFile?curFile.name.replace(/\.cs2map$/,''):'Untitled';$('mbTitle').textContent=n+(dirty?' ●':'');document.title=(dirty?'* ':'')+n+' – Terrain Editor'}
@@ -57,7 +57,7 @@ function menuDefs(){const hasS=selList().length>0,L=CS2layout.get(),ck=(v)=>v;re
  Edit:[{l:'Undo',k:CT+'Z',a:undo,dis:!hist.length},{l:'Redo',k:CT+'Shift+Z',a:redo,dis:!redoS.length},SEP,
   {l:'Select All',k:CT+'A',a:selectAll,dis:!objs.length},{l:'Select None',k:'Alt+A',a:()=>selectObj(null),dis:!hasS},{l:'Invert Selection',k:CT+'I',a:invertSel,dis:!objs.length},SEP,
   {l:'Duplicate',k:CT+'D',a:dupSel,dis:!hasS},{l:'Delete',k:'X',a:()=>$('oDel').click(),dis:!hasS},SEP,
-  {l:'Add Reference Object',sub:[{l:'Golden Gate Bridge',a:()=>addRef('ggb')},SEP,{l:'Remove all references',a:()=>{$('addB').value='clear';$('addB').onchange({target:$('addB')})},dis:!objs.some(o=>o.isRef)}]},SEP,
+  {l:'Add Reference Object',sub:[{l:'Golden Gate Bridge',a:()=>addRefHere('ggb')},SEP,{l:'Remove all references',a:()=>{$('addB').value='clear';$('addB').onchange({target:$('addB')})},dis:!objs.some(o=>o.isRef)}]},SEP,
   {l:'Tool: Move Objects',k:'G',ck:mode==='place',a:()=>setMode('place')},{l:'Tool: Marquee Select',k:'B',ck:mode==='marquee',a:()=>setMode('marquee')},{l:'Tool: Orbit / Pan',ck:mode==='orbit',a:()=>setMode('orbit')}],
  Window:[{l:'Layout',sub:[{l:'Side by side',ck:L.orient==='cols',a:()=>CS2layout.setOrient('cols')},{l:'Top and bottom',ck:L.orient==='rows',a:()=>CS2layout.setOrient('rows')},{l:'Automatic (by window width)',ck:L.orient==='auto',a:()=>CS2layout.setOrient('auto')}]},
   {l:'Show',sub:[{l:'Both windows',ck:L.view==='both',a:()=>CS2layout.setView('both')},{l:'Source only',ck:L.view==='src',a:()=>CS2layout.setView('src')},{l:'Builder only',ck:L.view==='bld',a:()=>CS2layout.setView('bld')}]},
