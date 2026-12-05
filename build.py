@@ -10,7 +10,7 @@ def build():
     build_no = rd('src/version.txt').strip()
     order = [l.strip() for l in rd('src/order.txt').split('\n') if l.strip()]
     js = ''.join(rd('src/' + n) for n in order).replace('@@BUILD@@', build_no)
-    return build_no, rd('src/template.html').replace('@@CSS@@\n', rd('src/style.css')).replace('@@JS@@\n', js)
+    return build_no, rd('src/template.html').replace('@@CSS@@\n', rd('src/theme.css') + rd('src/layout.css')).replace('@@JS@@\n', js)
 if __name__ == '__main__':
     n, html = build()
     out = os.path.join(R, 'index.html')

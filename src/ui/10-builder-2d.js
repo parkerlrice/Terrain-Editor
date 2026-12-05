@@ -31,8 +31,8 @@ function drawB2Ov(){
  const W=bOv.width,H=bOv.height;boctx.clearRect(0,0,W,H);
  const a=w2s(0,0),b=w2s(WORLD,WORLD),c=w2s(OFF,OFF),d=w2s(OFF+PLAY,OFF+PLAY);
  boctx.fillStyle='rgba(8,18,40,.30)';boctx.beginPath();boctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);boctx.rect(c.x,c.y,d.x-c.x,d.y-c.y);boctx.fill('evenodd');
- boctx.strokeStyle='#ff9020';boctx.lineWidth=2;boctx.setLineDash([9,5]);boctx.strokeRect(c.x,c.y,d.x-c.x,d.y-c.y);boctx.setLineDash([]);
- boctx.font='12px system-ui';boctx.fillStyle='#ffa030';boctx.fillText('playable area 14.336 km',c.x+6,c.y+16);
+ boctx.strokeStyle=THEME['select-strong'];boctx.lineWidth=2;boctx.setLineDash([9,5]);boctx.strokeRect(c.x,c.y,d.x-c.x,d.y-c.y);boctx.setLineDash([]);
+ boctx.font='12px system-ui';boctx.fillStyle=THEME.select;boctx.fillText('playable area 14.336 km',c.x+6,c.y+16);
  boctx.fillStyle='#cde';boctx.fillText('world map 57.344 km',a.x+6,a.y+16);
  // object footprints + names
  for(const o of objs){if(!o.visible)continue;if(o.isRef){const q=w2s(o.P.x,o.P.y);drawBridgePlan(boctx,q.x,q.y,1/v2.mpd,o.P.rot,o.P.scale,selSet.has(o.id),o.name,REFDEFS[o.ref]);continue}const P=o.P,pc=o.piece,hw=pc.w*pc.mpp*P.scale/2,hh=pc.h*pc.mpp*P.scale/2,cs=Math.cos(P.rot),sn=Math.sin(P.rot),sel=selSet.has(o.id);
@@ -56,7 +56,7 @@ function objScreenPts(o){const k=100/WORLD,u=upm(),pts=[],r=bldBox.getBoundingCl
  const add=(wx,wy,h)=>{if(viewMode==='2d'){const p=w2s(wx,wy);pts.push([p.x,p.y])}else{_pv.set(wx*k-50,h*u,wy*k-50).project(cam);if(_pv.z<1)pts.push([(_pv.x+1)/2*W,(1-_pv.y)/2*H])}};
  if(o.isRef){const d=REFDEFS[o.ref],c=Math.cos(P.rot),sn=Math.sin(P.rot),hl=d.len*P.scale/2,h=(o.level||0)+d.clear+d.deckT;for(const t of[-1,-.5,0,.5,1])add(P.x+c*hl*t,P.y+sn*hl*t,h)}
  else add(P.x,P.y,elevAt(P.x,P.y).h);return pts}
-const mqEl=document.createElement('div');mqEl.style.cssText='position:absolute;display:none;pointer-events:none;z-index:6;border:1px dashed #7fe3ff;background:rgba(80,200,255,.14)';bldBox.appendChild(mqEl);
+const mqEl=document.createElement('div');mqEl.style.cssText='position:absolute;display:none;pointer-events:none;z-index:6;border:1px dashed var(--marquee);background:var(--marquee-fill)';bldBox.appendChild(mqEl);
 function mqDraw(){if(!mq){mqEl.style.display='none';return}Object.assign(mqEl.style,{display:'block',left:Math.min(mq.x0,mq.x1)+'px',top:Math.min(mq.y0,mq.y1)+'px',width:Math.abs(mq.x1-mq.x0)+'px',height:Math.abs(mq.y1-mq.y0)+'px'})}
 function mqStart(e,tgt){tgt.setPointerCapture(e.pointerId);const r=bldBox.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;mq={x0:x,y0:y,x1:x,y1:y,add:e.shiftKey};mqDraw()}
 function mqMove(e){if(!mq)return;const r=bldBox.getBoundingClientRect();mq.x1=e.clientX-r.left;mq.y1=e.clientY-r.top;mqDraw()}

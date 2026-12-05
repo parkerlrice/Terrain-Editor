@@ -2,11 +2,11 @@
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
 const APP_BUILD=@@BUILD@@,BUILDS=[
+ {n:17,t:'One command list',f:'versions/build-17.html'},
  {n:16,t:'Core separated from interface',f:'versions/build-16.html'},
  {n:15,t:'Source split into files',f:'versions/build-15.html'},
  {n:14,t:'Safety-net tests',f:'versions/build-14.html'},
  {n:13,t:'Right-click menu and Object menu',f:'versions/build-13.html'},
- {n:12,t:'Object Repository (library and community shelf)',f:'versions/build-12.html'},
 ];
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let recent=[];

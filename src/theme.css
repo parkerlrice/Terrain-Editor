@@ -1,0 +1,67 @@
+/* =====================================================================
+   THEME: the look of the app (colours, fonts, a few sizes). Change values here only.
+   Nothing in layout.css contains a literal colour or font any more; it uses these.
+   ===================================================================== */
+:root{
+  /* fonts and sizes */
+  --font:system-ui,sans-serif;
+  --fs-base:12px;
+  --fs-title:13px;
+  --radius-lg:6px;
+  --objs-w:245px;
+  --menubar-h:28px;
+  /* backgrounds */
+  --bg-app:#12161a;
+  --bg-pane:#1a2026;
+  --bg-panel:#171d23;
+  --bg-well:#10151a;
+  --bg-canvas:#0c0f12;
+  --bg-menubar:#0f1418;
+  --bg-tip:#0b1117;
+  --bg-button:#2b3844;
+  --bg-button-hover:#36495a;
+  --bg-menu-hover:#2a3b4b;
+  --bg-selected:#2a4a63;
+  --bg-row-hover:#1c2a36;
+  --bg-tag:#24313d;
+  /* borders */
+  --border:#2c3743;
+  --border-strong:#46586a;
+  --border-soft:#29323c;
+  --border-row:#1b242c;
+  /* text */
+  --text:#dde;
+  --text-bright:#eef;
+  --text-menu:#cfe3f2;
+  --text-info:#cde;
+  --text-tip:#dbe7f2;
+  --text-heading:#9cd;
+  --text-muted:#9ab;
+  --text-dim:#8a9bab;
+  --icon-text:#8fc4ee;
+  /* accents and states */
+  --icon-border:#6fa8d6;
+  --icon-hover:#2a6fa8;
+  --accent:#4a90c8;
+  --white:#fff;
+  --ok-border:#5c9;
+  --ok-bg:#2f7d55;
+  --go-bg:#2a6a4a;
+  --error-text:#ffb4a8;
+  --object-menu-text:#ffb070;
+  --object-menu-hover:#4a3320;
+  --update-glow:#ff9020;
+  --update-bg:#8a4a10;
+  --warn-text:#f88;
+  /* overlays */
+  --scrim-strong:#000b;
+  --scrim:#000a;
+  /* colours used when drawing on the canvases (read once at start-up) */
+  --select:#ffa030;
+  --select-strong:#ff9020;
+  --ref:#ff5a28;
+  --ref-light:#ff9a4a;
+  --ok-bright:#5f9;
+  --marquee:#7fe3ff;
+  --marquee-fill:rgba(80,200,255,.14);
+}

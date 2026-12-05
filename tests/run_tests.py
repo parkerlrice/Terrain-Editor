@@ -180,6 +180,16 @@ with sync_playwright() as p:
     pg.evaluate('setSel([objs[0].id])'); pg.keyboard.press('Control+s') if False else None
     typed = pg.evaluate("(()=>{const i=document.getElementById('oName');i.disabled=false;i.focus();const b=objs.length;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Delete',bubbles:true}));const r=objs.length===b;i.blur();return r})()")
     check('hotkeys are ignored while typing in a box', typed)
+    # 12. theme layer: layout.css has no literal colours or fonts, every variable it uses is defined, and changing a variable restyles the page
+    import re as _re
+    lay = (HERE.parent / 'src' / 'layout.css').read_text(encoding='utf-8'); thm = (HERE.parent / 'src' / 'theme.css').read_text(encoding='utf-8')
+    lit = _re.findall(r'#[0-9a-fA-F]{3,8}(?![\w-])|rgba?\(|system-ui', lay)
+    check('theme: layout.css has no literal colours or fonts', lit == [], lit[:5])
+    used = set(_re.findall(r'var\(--([\w-]+)', lay)); defd = set(_re.findall(r'--([\w-]+)\s*:', thm))
+    check('theme: every variable used by layout.css is defined in theme.css', used <= defd, sorted(used - defd))
+    ch = pg.evaluate("""(()=>{const b=getComputedStyle(document.body).backgroundColor;document.documentElement.style.setProperty('--bg-app','#123456');
+      const a=getComputedStyle(document.body).backgroundColor;document.documentElement.style.removeProperty('--bg-app');return [b,a]})()""")
+    check('theme: changing --bg-app restyles the page', ch[0] != ch[1] and ch[1] == 'rgb(18, 52, 86)', ch)
     check('no page or console errors during the whole run', not errs, errs[:3])
     br.close()
 

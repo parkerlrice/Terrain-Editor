@@ -3,6 +3,9 @@
    the functions and events in src/core)
    ===================================================================== */
 const $=id=>document.getElementById(id);
+// colours the canvases draw with come from the theme (CSS variables in src/theme.css)
+const THEME={};
+{const cs=getComputedStyle(document.documentElement);for(const n of['select','select-strong','ref','ref-light','ok-bright','marquee'])THEME[n]=cs.getPropertyValue('--'+n).trim()}
 let staged=null,mipVer=-1;
 Core.on('status',(which,msg,err)=>{const e=$(which==='src'?'srcInfo':'bldInfo');e.textContent=msg;e.classList.toggle('err',!!err)});
 Core.on('dirty',()=>updTitle());

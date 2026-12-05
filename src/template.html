@@ -21,7 +21,7 @@
   <div class="row sep">
    <button id="tPick">Pick base</button>
    Contours <select id="cint"><option>10</option><option>25</option><option selected>50</option><option>100</option><option>250</option><option>500</option></select> m
-   <b style="color:#f88">Base (0&nbsp;m) =</b><span class="i" tabindex="0" data-tip="The elevation treated as 0 m when you copy terrain (the red contour line). Only the terrain above it is copied, so a pasted mountain stands as tall as it rises above its own base.&#10;&#10;Use Pick base and click the ground at the foot of the mountains. Too low: you copy a pedestal of surrounding ground. Too high: the bottoms of the mountains get cut off.&#10;&#10;Auto guesses it from your selection. &#x27;Clamp below base&#x27; flattens anything under the line to 0.">i</span><input id="base" type="number" value="0" step="1"> m
+   <b style="color:var(--warn-text)">Base (0&nbsp;m) =</b><span class="i" tabindex="0" data-tip="The elevation treated as 0 m when you copy terrain (the red contour line). Only the terrain above it is copied, so a pasted mountain stands as tall as it rises above its own base.&#10;&#10;Use Pick base and click the ground at the foot of the mountains. Too low: you copy a pedestal of surrounding ground. Too high: the bottoms of the mountains get cut off.&#10;&#10;Auto guesses it from your selection. &#x27;Clamp below base&#x27; flattens anything under the line to 0.">i</span><input id="base" type="number" value="0" step="1"> m
    <button id="autoBase" title="15th percentile of the selected terrain">Auto</button>
    <label class="k"><input id="clampB" type="checkbox" checked>clamp below base</label>
   </div>

@@ -49,6 +49,8 @@ label.k{display:flex;gap:4px;align-items:center}
 #menubar .mb:hover,#menubar .mb.open,#menubar .mbtn:hover{background:#2a3b4b}
 #menubar .brand{font-weight:600;color:#9cd;margin-right:10px;display:flex;gap:6px;align-items:center}
 #menubar .brand img{width:16px;height:16px;border-radius:3px}
+#menubar .mbsep{width:1px;height:16px;background:#46586a;margin:0 8px}
+#menubar .mb.ctxm{color:#ffb070}#menubar .mb.ctxm:hover,#menubar .mb.ctxm.open{background:#4a3320}
 #mbTitle{margin-left:auto;color:#8a9bab;margin-right:10px}
 #menubar select{padding:2px 6px;font-size:11px;max-width:230px}#btnRefresh{margin-left:6px}#btnRefresh.upd{background:#8a4a10!important;box-shadow:0 0 0 1px #ff9020}
 .menu{position:fixed;z-index:60;min-width:240px;background:#171d23;border:1px solid #46586a;border-radius:6px;padding:4px;box-shadow:0 8px 24px #000b}
@@ -70,7 +72,7 @@ label.k{display:flex;gap:4px;align-items:center}
 .rempty{color:#8a9bab;padding:24px 4px}
 #modal h4{margin:12px 0 4px;color:#cfe3f2;font-size:12px}
 </style></head><body>
-<nav id="menubar"><span class="brand"><img alt="" src="data:image/png;base64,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">Terrain Editor</span><button class="mb" data-m="File">File</button><button class="mb" data-m="Edit">Edit</button><button class="mb" data-m="Window">Window</button><button class="mb" data-m="Help">Help</button><span id="mbTitle"></span><select id="verSel" title="Switch to another version"></select><button class="mbtn" id="btnRefresh" title="Check for a newer version">⟳ Refresh</button></nav>
+<nav id="menubar"><span class="brand"><img alt="" src="data:image/png;base64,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">Terrain Editor</span><button class="mb" data-m="File">File</button><button class="mb" data-m="Edit">Edit</button><button class="mb" data-m="Window">Window</button><button class="mb" data-m="Help">Help</button><span class="mbsep"></span><button class="mb ctxm" id="mbObject" data-m="Object" style="display:none">Object</button><span id="mbTitle"></span><select id="verSel" title="Switch to another version"></select><button class="mbtn" id="btnRefresh" title="Check for a newer version">⟳ Refresh</button></nav>
 <div id="modal"><div></div></div>
 <div id="app">
 
@@ -159,16 +161,28 @@ label.k{display:flex;gap:4px;align-items:center}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),tick=()=>new Promise(r=>setTimeout(r,30));
+/* =====================================================================
+   CORE (no screen, no page): everything in src/core must run without a browser page.
+   The interface listens to these events:
+     'status'   (which,msg,err)  a message for the status line
+     'objects'  the object list or the selection changed
+     'layers'   the base terrain changed
+     'history'  undo/redo availability changed
+     'dirty'    unsaved-changes flag changed
+     'settings' (keys)  core changed some settings
+   ===================================================================== */
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-function say(which,msg,err){const e=$(which==='src'?'srcInfo':'bldInfo');e.textContent=msg;e.classList.toggle('err',!!err)}
-
+const tick=()=>new Promise(r=>setTimeout(r,30));
+const Core=(()=>{const h={};return{on(n,f){(h[n]||(h[n]=[])).push(f)},emit(n,...a){for(const f of h[n]||[])f(...a)}}})();
+const say=(which,msg,err)=>Core.emit('status',which,msg,err);
+// settings the core needs (the interface keeps these in step with its input boxes)
+const CFG={ground:0,blendKm:3,autoBlend:true,bScale:4096,incBase:false,cmax:2500,ex:200,bcint:100};
 // ---------------- constants (CS2) ----------------
 const N=4096,WORLD=57344,PLAY=14336,OFF=(WORLD-PLAY)/2;      // metres
 const MPP_W=WORLD/N,MPP_H=PLAY/N;                              // 14 m/px and 3.5 m/px
 const PX0=OFF/MPP_W,PXN=PLAY/MPP_W;                            // playable box in world-map pixels: 1536, 1024
 const WM=new Float32Array(N*N),HM=new Float32Array(N*N);       // elevations in metres
-let hmLoaded=false,staged=null,undoStack=[],layerVer=0,mipVer=-1;
+let hmLoaded=false,layerVer=0;
 
 // ---------------- PNG decode / encode (no libraries) ----------------
 async function inflate(u8){return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}
@@ -219,13 +233,223 @@ async function encodePNG16(arr,scaleM){
  const z=await deflate(raw),ih=new Uint8Array(13),dv=new DataView(ih.buffer);dv.setUint32(0,N);dv.setUint32(4,N);ih[8]=16;ih[9]=0;
  const blob=new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',z),chunk('IEND',new Uint8Array(0))],{type:'image/png'});
  return{blob,clipped}}
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
+// ---- reference object definitions (data only) ----
+const REFDEFS={ggb:{name:'Golden Gate Bridge',len:2737,main:1280,side:343,tower:227,clear:67,deckW:27.4,deckT:7.6,sag:144,legX:15.5}};
+function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+// ---- terrain pieces: mip levels used when sampling ----
+function pieceLevels(w,h,d,m){const lv=[{w,h,d,m}];
+ while(lv.length<9&&lv[lv.length-1].w>6){const p=lv[lv.length-1],nw=(p.w+1)>>1,nh=(p.h+1)>>1,o=new Float32Array(nw*nh),om=p.m?new Float32Array(nw*nh):null;
+  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){let s=0,sm=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const xx=2*x+dx,yy=2*y+dy;if(xx<p.w&&yy<p.h){s+=p.d[yy*p.w+xx];if(om)sm+=p.m[yy*p.w+xx]}}o[y*nw+x]=s*.25;if(om)om[y*nw+x]=sm*.25}
+  lv.push({w:nw,h:nh,d:o,m:om})}
+ return lv}
+// ---- bilinear lookup in a 4096 layer ----
+function bl(a,fx,fy){const x=clamp(fx,0,N-1.001),y=clamp(fy,0,N-1.001),i=x|0,j=y|0,tx=x-i,ty=y-j,k=j*N+i;
+ return(a[k]*(1-tx)+a[k+1]*tx)*(1-ty)+(a[k+N]*(1-tx)+a[k+N+1]*tx)*ty}
+/* =====================================================================
+   PIECE SAMPLING / BAKING (objects are merged into the two layers at export)
+   ===================================================================== */
+let _gs=0,_go=0,_w=0;
+function makeSampler(pc,P,mppT,needW){
+ const c=Math.cos(P.rot),s=Math.sin(P.rot);let k=0;
+ while(k<pc.lv.length-1&&pc.mpp*(2**(k+1))*P.scale<=mppT)k++;
+ const L=pc.lv[k],lw=L.w,lh=L.h,ld=L.d,lm=(needW&&L.m)?L.m:null,wref=pc.peak*.1+1,inv=1/(pc.mpp*(2**k)*P.scale),cxk=pc.w/(2**k)/2,cyk=pc.h/(2**k)/2,hs=P.hs,px=P.x,py=P.y;
+ return(wx,wy)=>{const dx=wx-px,dy=wy-py,fx=(c*dx+s*dy)*inv+cxk-.5,fy=(-s*dx+c*dy)*inv+cyk-.5;
+  if(fx<-1||fy<-1||fx>=lw||fy>=lh){_w=0;return 0}
+  const i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j,i1=i+1,j1=j+1,w00=(1-tx)*(1-ty),w10=tx*(1-ty),w01=(1-tx)*ty,w11=tx*ty,
+   n00=i>=0&&j>=0&&i<lw&&j<lh,n10=i1>=0&&j>=0&&i1<lw&&j<lh,n01=i>=0&&j1>=0&&i<lw&&j1<lh,n11=i1>=0&&j1>=0&&i1<lw&&j1<lh;
+  const rr=(n00?ld[j*lw+i]*w00:0)+(n10?ld[j*lw+i1]*w10:0)+(n01?ld[j1*lw+i]*w01:0)+(n11?ld[j1*lw+i1]*w11:0);
+  if(needW)_w=lm?((n00?lm[j*lw+i]*w00:0)+(n10?lm[j*lw+i1]*w10:0)+(n01?lm[j1*lw+i]*w01:0)+(n11?lm[j1*lw+i1]*w11:0)):Math.min(1,Math.abs(rr)/wref);
+  return rr*hs}}
+function pieceBounds(pc,P,off,mppL,limit){
+ const R=.5*Math.hypot(pc.w,pc.h)*pc.mpp*P.scale+2*mppL,
+  i0=Math.max(0,Math.floor((P.x-R-off)/mppL)),i1=Math.min(limit-1,Math.ceil((P.x+R-off)/mppL)),
+  j0=Math.max(0,Math.floor((P.y-R-off)/mppL)),j1=Math.min(limit-1,Math.ceil((P.y+R-off)/mppL));
+ return(i1<i0||j1<j0)?null:{i0,i1,j0,j1}}
+function addPiece(layer,off,mppL,pc,P,b,skipInner){
+ const smp=makeSampler(pc,P,mppL);
+ for(let j=b.j0;j<=b.j1;j++){const wy=off+(j+.5)*mppL,inJ=j>=PX0&&j<PX0+PXN;
+  for(let i=b.i0;i<=b.i1;i++){if(skipInner&&inJ&&i>=PX0&&i<PX0+PXN)continue;
+   const v=smp(off+(i+.5)*mppL,wy);if(v!==0)layer[j*N+i]+=v}}}
+function maxPiece(layer,off,mppL,pc,P,b,skipInner,level){
+ const smp=makeSampler(pc,P,mppL,true);
+ for(let j=b.j0;j<=b.j1;j++){const wy=off+(j+.5)*mppL,inJ=j>=PX0&&j<PX0+PXN;
+  for(let i=b.i0;i<=b.i1;i++){if(skipInner&&inJ&&i>=PX0&&i<PX0+PXN)continue;
+   const v=smp(off+(i+.5)*mppL,wy);if(_w>0){const k=j*N+i,T=layer[k],S=level+v;if(S>T)layer[k]=T+_w*(S-T)}}}}
+function syncWM(b,hm,wm){hm=hm||HM;wm=wm||WM; // world-map pixels inside the playable box = 4x4 block average of the heightmap
+ const i0=Math.max(PX0,b.i0),i1=Math.min(PX0+PXN-1,b.i1),j0=Math.max(PX0,b.j0),j1=Math.min(PX0+PXN-1,b.j1);if(i1<i0||j1<j0)return;
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const a=(i-PX0)*4,bb=(j-PX0)*4;let s=0;
+  for(let dy=0;dy<4;dy++){const r=(bb+dy)*N+a;s+=hm[r]+hm[r+1]+hm[r+2]+hm[r+3]}wm[j*N+i]=s/16}}
+const FULLPLAY={i0:PX0,i1:PX0+PXN-1,j0:PX0,j1:PX0+PXN-1};
+function ringBounds(Wp){return{i0:Math.max(0,PX0-Wp),i1:Math.min(N-1,PX0+PXN-1+Wp),j0:Math.max(0,PX0-Wp),j1:Math.min(N-1,PX0+PXN-1+Wp)}}
+function blendEdge(km,wm){wm=wm||WM;const top=CFG.bScale||4096;
+ const Wp=Math.max(1,Math.round(km*1000/MPP_W)),lo=PX0,hi=PX0+PXN-1,b=ringBounds(Wp),w=b.i1-b.i0+1,h=b.j1-b.j0+1,tmp=new Float32Array(w*h);
+ for(let y=b.j0;y<=b.j1;y++)for(let x=b.i0;x<=b.i1;x++){
+  if(x>=lo&&x<=hi&&y>=lo&&y<=hi)continue;
+  const qx=clamp(x,lo,hi),qy=clamp(y,lo,hi),dd=Math.hypot(x-qx,y-qy);if(dd>Wp)continue;
+  const ox=x<lo?lo-1:x>hi?hi+1:x,oy=y<lo?lo-1:y>hi?hi+1:y,delta=wm[qy*N+qx]-wm[oy*N+ox],t=clamp(1-(dd-1)/Wp,0,1);
+  tmp[(y-b.j0)*w+(x-b.i0)]=delta*t*t*(3-2*t)}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=tmp[y*w+x];if(v!==0){const k=(y+b.j0)*N+x+b.i0,o=wm[k];wm[k]=Math.min(Math.max(o+v,Math.min(o,0)),Math.max(o,top))}}}
+function bake(){const hm=HM.slice(),wm=WM.slice(),vis=objs.filter(o=>o.visible&&!o.isRef);
+ for(const o of vis){if(o.mode==='max')continue;const bH=pieceBounds(o.piece,o.P,OFF,MPP_H,N),bW=pieceBounds(o.piece,o.P,0,MPP_W,N);
+  if(bH)addPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false);if(bW)addPiece(wm,0,MPP_W,o.piece,o.P,bW,true)}
+ for(const o of vis){if(o.mode!=='max')continue;const bH=pieceBounds(o.piece,o.P,OFF,MPP_H,N),bW=pieceBounds(o.piece,o.P,0,MPP_W,N);
+  if(bH)maxPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false,o.level||0);if(bW)maxPiece(wm,0,MPP_W,o.piece,o.P,bW,true,o.level||0)}
+ syncWM(FULLPLAY,hm,wm);if(CFG.autoBlend)blendEdge(CFG.blendKm||3,wm);return{hm,wm}}
+
+/* =====================================================================
+   OBJECTS (non-destructive list), selection, undo/redo. No screen code here.
+   ===================================================================== */
+let dirty=false,redoS=[];
+let selSet=new Set();
+let objs=[],selId=null,nextId=1,hist=[],editOpen=false,editTimer=0,baseMode='flat',baseNames={hm:'',wm:''};
+const changed=()=>Core.emit('objects');
+function setDirty(v){dirty=v;Core.emit('dirty')}
+const selObj=()=>objs.find(o=>o.id===selId)||null;
+const selList=()=>objs.filter(o=>selSet.has(o.id));
+function qsel(ids){selSet=new Set(ids);selId=ids.length?ids[ids.length-1]:null}
+function setSel(ids){qsel(ids);changed()}
+function applyRot(items,px,py,d){const c=Math.cos(d),sn=Math.sin(d);for(const it of items){const o=objs.find(q=>q.id===it.id);if(!o)continue;o.P.x=px+c*(it.x-px)-sn*(it.y-py);o.P.y=py+sn*(it.x-px)+c*(it.y-py);o.P.rot=it.r+d}}
+function rotItems(L){const px=L.reduce((a,o)=>a+o.P.x,0)/L.length,py=L.reduce((a,o)=>a+o.P.y,0)/L.length;return{px,py,items:L.map(o=>({id:o.id,x:o.P.x,y:o.P.y,r:o.P.rot}))}}
+function snapObjs(){return{sel:selId,sels:[...selSet],objs:objs.map(o=>({...o,P:{...o.P}}))}}
+function pushHist(){hist.push(snapObjs());if(hist.length>60)hist.shift();redoS=[];Core.emit('history');editOpen=false;if(!dirty)setDirty(true)}
+function touch(){if(!editOpen){pushHist();editOpen=true}clearTimeout(editTimer);editTimer=setTimeout(()=>{editOpen=false},900)}
+function undo(){const h=hist.pop();if(!h)return;redoS.push(snapObjs());if(!dirty)setDirty(true);objs=h.objs;qsel(h.sels||(h.sel!=null?[h.sel]:[]));editOpen=false;Core.emit('history');changed();say('bld','Undone.')}
+function redo(){const h=redoS.pop();if(!h)return;hist.push(snapObjs());objs=h.objs;qsel(h.sels||[]);editOpen=false;
+ if(!dirty)setDirty(true);Core.emit('history');changed();say('bld','Redone.')}
+function selectAll(){setSel(objs.filter(o=>o.visible).map(o=>o.id))}
+function invertSel(){setSel(objs.filter(o=>o.visible&&!selSet.has(o.id)).map(o=>o.id))}
+function dupSel(){const L=selList();if(!L.length)return;pushHist();const ids=[];for(const o of L){const c={...o,id:nextId++,name:o.name+' copy',P:{...o.P,x:o.P.x+1500,y:o.P.y+1500}};objs.push(c);ids.push(c.id)}qsel(ids);changed()}
+function deleteSel(){const L=selList();if(!L.length)return;pushHist();objs=objs.filter(q=>!selSet.has(q.id));qsel([]);changed()}
+function addObject(piece,name){pushHist();const o={id:nextId++,name,piece,visible:true,mode:'add',level:0,levelSet:false,P:{x:WORLD/2,y:WORLD/2,rot:0,scale:1,hs:1}};objs.push(o);qsel([o.id]);changed();return o}
+function addRef(type,x,y){const d=REFDEFS[type];pushHist();
+ if(x==null){x=WORLD/2;y=WORLD/2}
+ const o={id:nextId++,name:d.name,isRef:true,ref:type,piece:null,visible:true,mode:'add',level:0,levelSet:true,P:{x,y,rot:0,scale:1,hs:1}};
+ o.level=Math.round(terrainUnder(o));objs.push(o);qsel([o.id]);changed();
+ say('bld',`${d.name} added at its real size (${d.len.toLocaleString()} m long) for scale. Switch on Move objects to drag it. It is never exported.`);return o}
+function clearRefs(){if(objs.some(o=>o.isRef)){pushHist();objs=objs.filter(o=>!o.isRef);qsel(selList().map(o=>o.id));changed()}say('bld','Reference objects removed.')}
+function refAt(wx,wy,tol){for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(!o.visible||!o.isRef)continue;const d=REFDEFS[o.ref],P=o.P,c=Math.cos(P.rot),s=Math.sin(P.rot),hl=d.len*P.scale/2;
+  if(segDist(wx,wy,P.x-c*hl,P.y-s*hl,P.x+c*hl,P.y+s*hl)<=Math.max(tol,d.deckW*P.scale/2))return o}return null}
+function selectObj(id,add){if(id==null){if(selSet.size)setSel([]);return}
+ if(add){const a=selList().map(o=>o.id),i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);setSel(a)}
+ else{if(selSet.size===1&&selId===id)return;setSel([id])}}
+function activeObjs(mppT){const add=[],max=[];for(const o of objs){if(!o.visible||o.isRef)continue;const pc=o.piece,isMax=o.mode==='max';
+ (isMax?max:add).push({smp:makeSampler(pc,o.P,mppT,isMax),x:o.P.x,y:o.P.y,r:.5*Math.hypot(pc.w,pc.h)*pc.mpp*o.P.scale+2*mppT,sel:selSet.has(o.id),level:o.level||0})}
+ return{add,max,n:add.length+max.length}}
+function objApply(L,wx,wy,T){_gs=_go=0;let s=0;
+ for(let k=0;k<L.add.length;k++){const o=L.add[k];if(wx<o.x-o.r||wx>o.x+o.r||wy<o.y-o.r||wy>o.y+o.r)continue;const v=o.smp(wx,wy);s+=v;if(o.sel)_gs+=v;else _go+=v}
+ let h=T+s;
+ for(let k=0;k<L.max.length;k++){const o=L.max[k];if(wx<o.x-o.r||wx>o.x+o.r||wy<o.y-o.r||wy>o.y+o.r)continue;const v=o.smp(wx,wy);
+  if(_w>0){const S=o.level+v;if(S>h){const dl=_w*(S-h);h+=dl;if(o.sel)_gs+=dl;else _go+=dl}}}
+ return h}
+function terrainUnder(o){const x=o.P.x,y=o.P.y,inside=x>OFF&&x<OFF+PLAY&&y>OFF&&y<OFF+PLAY;
+ let T=inside?bl(HM,(x-OFF)/MPP_H-.5,(y-OFF)/MPP_H-.5):bl(WM,x/MPP_W-.5,y/MPP_W-.5);
+ for(const q of objs){if(q===o||!q.visible||q.mode==='max'||q.isRef)continue;T+=makeSampler(q.piece,q.P,MPP_H)(x,y)}return T}
+function objAt(wx,wy){for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(!o.visible||o.isRef)continue;if(Math.abs(makeSampler(o.piece,o.P,MPP_H)(wx,wy))>.5)return o}return null}
+
+/* =====================================================================
+   PROJECT SAVE / LOAD  (.cs2map = small header + compressed object data)
+   ===================================================================== */
+const packFloats=f=>deflate(new Uint8Array(f.buffer,f.byteOffset,f.byteLength));
+async function unpackFloats(u8){const raw=await inflate(u8);return new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))}
+async function buildProject(){
+ say('bld','Preparing project…');await tick();
+ const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
+ const hdr={app:'CS2MapBuilder',version:2,saved:new Date().toISOString(),ground:CFG.ground||0,nextId,
+  settings:{blendKm:CFG.blendKm,autoBlend:CFG.autoBlend,bScale:CFG.bScale,cmax:CFG.cmax,ex:CFG.ex,bcint:CFG.bcint},
+  base:{mode:baseMode,hmName:baseNames.hm,wmName:baseNames.wm},objects:[]};
+ if(CFG.incBase&&baseMode!=='flat'){hdr.base.mode='embedded';hdr.base.hmLoaded=hmLoaded;hdr.base.hm=add(await packFloats(HM));hdr.base.wm=add(await packFloats(WM))}
+ for(const o of objs){if(o.isRef){hdr.objects.push({isRef:true,ref:o.ref,name:o.name,visible:o.visible,level:o.level||0,levelSet:true,P:o.P});continue}hdr.objects.push({name:o.name,visible:o.visible,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,blob:add(await packFloats(o.piece.lv[0].d)),mblob:o.piece.lv[0].m?add(await packFloats(o.piece.lv[0].m)):null}})}
+ let off=0;hdr.blobs=blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r});
+ const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([67,83,50,77,65,80,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
+ return new Blob([pre,hj,...blobs],{type:'application/octet-stream'})
+}
+const baseNote=()=>baseMode==='files'&&!CFG.incBase?' The base terrain files are not inside it: re-open them after loading.':'';
+async function loadProject(f){
+ say('bld','Loading project…');await tick();
+ try{const ab=await f.arrayBuffer(),u=new Uint8Array(ab);
+  if(String.fromCharCode(...u.subarray(0,8))!=='CS2MAP01')throw new Error('this is not a Terrain Editor project file');
+  const hl=new DataView(ab).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len);
+  const list=[];let id=1;
+  for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])list.push({id:id++,name:o.name,isRef:true,ref:o.ref,piece:null,visible:o.visible!==false,mode:'add',level:o.level||0,levelSet:true,P:o.P});continue}const d=await unpackFloats(blob(o.piece.blob)),m=o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null;list.push({id:id++,name:o.name,visible:o.visible!==false,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,lv:pieceLevels(o.piece.w,o.piece.h,d,m)}})}
+  const st=hdr.settings||{},sk=[];for(const k of['blendKm','bScale','cmax','ex','autoBlend','bcint'])if(st[k]!=null){CFG[k]=st[k];sk.push(k)}
+  let note='';const bs=hdr.base||{mode:'flat'};
+  if(bs.mode==='embedded'){HM.set(await unpackFloats(blob(bs.hm)));WM.set(await unpackFloats(blob(bs.wm)));hmLoaded=!!bs.hmLoaded;baseMode='files';baseNames={hm:bs.hmName||'',wm:bs.wmName||''};layerVer++}
+  else if(bs.mode==='flat'){CFG.ground=hdr.ground||0;sk.push('ground');WM.fill(hdr.ground||0);HM.fill(hdr.ground||0);hmLoaded=false;baseMode='flat';baseNames={hm:'',wm:''};layerVer++}
+  else{note=` The project used base terrain from files (${[bs.hmName&&'Heightmap "'+bs.hmName+'"',bs.wmName&&'Worldmap "'+bs.wmName+'"'].filter(Boolean).join(' and ')||'unnamed'}). Re-open them with Open Heightmap / Open Worldmap. The current base was left as it is.`}
+  Core.emit('settings',sk);pushHist();objs=list;nextId=id;qsel([]);changed();
+  setDirty(false);say('bld',`Loaded ${list.length} object${list.length===1?'':'s'}.`+note+' Undo brings back what was there before.')}
+ catch(err){say('bld','Could not load that project: '+err.message,true)}}
+
+
+function clearProject(){objs=[];hist=[];redoS=[];qsel([]);resetBase();Core.emit('history');changed();setDirty(false);say('bld','New project: flat map, no objects.')}
+/* =====================================================================
+   BASE LAYERS: reset / open / export (no screen code)
+   ===================================================================== */
+function resetBase(){baseMode='flat';baseNames={hm:'',wm:''};layerVer++;const g=CFG.ground||0;WM.fill(g);HM.fill(g);hmLoaded=false;Core.emit('layers');say('bld',`Base terrain reset to flat at ${g} m. Objects were kept.`)}
+async function loadBase(kind,f){
+ say('bld','Reading '+f.name+'…');await tick();
+ try{const img=await decodePNG(await f.arrayBuffer()),{f:fr,warn}=pngToFraction(img),sc=CFG.bScale||4096;let a=fr,w2='';
+  if(img.w!==N||img.h!==N){a=new Float32Array(N*N);w2=`Resampled ${img.w}x${img.h} to 4096. `;
+   for(let y=0;y<N;y++){const fy=clamp((y+.5)*img.h/N-.5,0,img.h-1.001),j=fy|0,ty=fy-j;for(let x=0;x<N;x++){const fx=clamp((x+.5)*img.w/N-.5,0,img.w-1.001),i=fx|0,tx=fx-i,k=j*img.w+i;
+    a[y*N+x]=(fr[k]*(1-tx)+fr[k+1]*tx)*(1-ty)+(fr[k+img.w]*(1-tx)+fr[k+img.w+1]*tx)*ty}}}
+  const tgt=kind==='HM'?HM:WM;for(let i=0;i<N*N;i++)tgt[i]=a[i]*sc;
+  if(kind==='HM'){hmLoaded=true;syncWM(FULLPLAY)}
+  else if(!hmLoaded){for(let y=0;y<N;y++){const fy=clamp(PX0+(y+.5)/4-.5,0,N-1.001),j=fy|0,ty=fy-j;for(let x=0;x<N;x++){const fx=clamp(PX0+(x+.5)/4-.5,0,N-1.001),i=fx|0,tx=fx-i,k=j*N+i;
+    HM[y*N+x]=(WM[k]*(1-tx)+WM[k+1]*tx)*(1-ty)+(WM[k+N]*(1-tx)+WM[k+N+1]*tx)*ty}}
+   w2+='Heightmap was empty, so it was upsampled from the world map centre. '}
+  else syncWM(FULLPLAY);
+  baseMode='files';baseNames[kind.toLowerCase()]=f.name;layerVer++;Core.emit('layers');
+  say('bld',`${kind==='HM'?'Heightmap':'World map'} loaded as the base terrain. ${warn}${w2}`)}catch(err){say('bld','Could not read that PNG: '+err.message,true)}}
+async function exportKinds(kinds,deliver){
+ say('bld','Merging objects at full resolution…');await tick();const{hm,wm}=bake();let msg=[],bad=0;
+ for(const kind of kinds){say('bld','Encoding '+(kind==='HM'?'Heightmap':'Worldmap')+'.png… (a few seconds)');await tick();
+  const{blob,clipped}=await encodePNG16(kind==='HM'?hm:wm,CFG.bScale||4096);
+  deliver(blob,kind==='HM'?'Heightmap.png':'Worldmap.png');msg.push(`${kind==='HM'?'Heightmap':'Worldmap'}.png (${(blob.size/1048576).toFixed(1)} MB)`);
+  if(clipped){bad+=clipped}}
+ say('bld',`Exported ${msg.join(' and ')}: 4096x4096, 16-bit.`+(bad?` WARNING: ${bad} pixels were outside 0–${CFG.bScale} m and got clipped.`:''),!!bad)}
+/* ---- .tobj object files: build, read, insert (no screen code) ---- */
+const u8buf=u=>u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);
+async function buildTobj(list,meta){const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
+ const cx=list.reduce((a,o)=>a+o.P.x,0)/list.length,cy=list.reduce((a,o)=>a+o.P.y,0)/list.length,objsH=[];
+ for(const o of list){const P={dx:o.P.x-cx,dy:o.P.y-cy,rot:o.P.rot,scale:o.P.scale,hs:o.P.hs};
+  if(o.isRef){objsH.push({isRef:true,ref:o.ref,name:o.name,P,level:o.level||0});continue}
+  const pc=o.piece,lv=pc.lv[0];objsH.push({name:o.name,mode:o.mode||'add',level:o.level||0,P,piece:{w:pc.w,h:pc.h,mpp:pc.mpp,peak:pc.peak,baseElev:pc.baseElev,blob:add(await packFloats(lv.d)),mblob:lv.m?add(await packFloats(lv.m)):null}})}
+ let off=0;const hdr={app:'TerrainEditor',kind:'object',version:1,meta,objects:objsH,blobs:blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r})};
+ const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([84,79,66,74,48,48,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
+ return new Uint8Array(await new Blob([pre,hj,...blobs]).arrayBuffer())}
+async function parseTobj(buf){const u=new Uint8Array(buf);if(String.fromCharCode(...u.subarray(0,8))!=='TOBJ0001')throw new Error('this is not a Terrain Editor object file');
+ const hl=new DataView(buf).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len),out=[];
+ for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])out.push(o);continue}out.push({...o,d:await unpackFloats(blob(o.piece.blob)),m:o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null})}
+ return{meta:hdr.meta||{},objs:out}}
+function insertParsed(p,cx,cy){if(cx==null){cx=WORLD/2;cy=WORLD/2}pushHist();const ids=[];
+ for(const sp of p.objs){const P={x:cx+sp.P.dx,y:cy+sp.P.dy,rot:sp.P.rot||0,scale:sp.P.scale||1,hs:sp.P.hs||1};
+  const o=sp.isRef?{id:nextId++,name:sp.name,isRef:true,ref:sp.ref,piece:null,visible:true,mode:'add',level:0,levelSet:true,P}
+   :{id:nextId++,name:sp.name,piece:{w:sp.piece.w,h:sp.piece.h,mpp:sp.piece.mpp,peak:sp.piece.peak,baseElev:sp.piece.baseElev,lv:pieceLevels(sp.piece.w,sp.piece.h,sp.d,sp.m)},visible:true,mode:sp.mode||'add',level:0,levelSet:false,P};
+  objs.push(o);if(sp.isRef||o.mode==='max')o.level=Math.round(terrainUnder(o));ids.push(o.id)}
+ qsel(ids);changed();
+ say('bld',`Inserted "${p.meta.title||'object'}" (${ids.length} object${ids.length===1?'':'s'}) at the centre of the view. Switch on Move objects to place it.`)}
+/* =====================================================================
+   INTERFACE (everything in src/ui touches the page; it talks to the core through
+   the functions and events in src/core)
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+let staged=null,mipVer=-1;
+Core.on('status',(which,msg,err)=>{const e=$(which==='src'?'srcInfo':'bldInfo');e.textContent=msg;e.classList.toggle('err',!!err)});
+Core.on('dirty',()=>updTitle());
+// keep the core's settings in step with the input boxes
+const CFGKINDS={ground:'n',blendKm:'n',autoBlend:'c',bScale:'n',incBase:'c',cmax:'n',ex:'n',bcint:'n'};
+function readCfg(){for(const k in CFGKINDS){const e=$(k);CFG[k]=CFGKINDS[k]==='c'?e.checked:+e.value}}
+for(const k in CFGKINDS){$(k).addEventListener('input',readCfg);$(k).addEventListener('change',readCfg)}
+Core.on('settings',keys=>{for(const k of keys){const e=$(k);if(CFGKINDS[k]==='c')e.checked=CFG[k];else e.value=CFG[k]}});
+readCfg();
 // ---------------- colour ramp ----------------
 const RAMP=[[0,.30,.52,.25],[.25,.38,.55,.28],[.5,.5,.45,.34],[.75,.55,.52,.5],[1,.95,.95,.97]];
 function ramp(t,o){t=t<0?0:t>1?1:t;for(let i=1;i<RAMP.length;i++)if(t<=RAMP[i][0]){const a=RAMP[i-1],b=RAMP[i],f=(t-a[0])/(b[0]-a[0]);
  o[0]=a[1]+(b[1]-a[1])*f;o[1]=a[2]+(b[2]-a[2])*f;o[2]=a[3]+(b[3]-a[3])*f;return}}
 
+// ---- download a file to the user's computer ----
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 /* =====================================================================
    SOURCE WINDOW (2D, top-down, hillshade + contours)
    ===================================================================== */
@@ -260,8 +484,6 @@ new ResizeObserver(sizeCanvases).observe(srcBox);
 
 
 /* ===== reference objects (scale only, never exported) ===== */
-const REFDEFS={ggb:{name:'Golden Gate Bridge',len:2737,main:1280,side:343,tower:227,clear:67,deckW:27.4,deckT:7.6,sag:144,legX:15.5}};
-function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
 // plan view: (sx,sy) centre in pixels, ppm = pixels per metre, rot radians, sc = length/width scale
 function drawBridgePlan(ctx,sx,sy,ppm,rot,sc,sel,name,d){
  const c=Math.cos(rot),s=Math.sin(rot),hl=d.len*sc*ppm/2,ht=d.main*sc*ppm/2,w=Math.max(3,d.deckW*sc*ppm),tw=Math.max(10,(d.deckW+14)*sc*ppm);
@@ -414,11 +636,6 @@ $('autoBase').onclick=()=>{if(!S)return;const B=2048,hist=new Uint32Array(B),rng
  $('base').value=Math.round((S.min+b/B*rng)*10)/10;redrawSrc()};
 
 // ---- copy selection -> staged piece ----
-function pieceLevels(w,h,d,m){const lv=[{w,h,d,m}];
- while(lv.length<9&&lv[lv.length-1].w>6){const p=lv[lv.length-1],nw=(p.w+1)>>1,nh=(p.h+1)>>1,o=new Float32Array(nw*nh),om=p.m?new Float32Array(nw*nh):null;
-  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){let s=0,sm=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const xx=2*x+dx,yy=2*y+dy;if(xx<p.w&&yy<p.h){s+=p.d[yy*p.w+xx];if(om)sm+=p.m[yy*p.w+xx]}}o[y*nw+x]=s*.25;if(om)om[y*nw+x]=sm*.25}
-  lv.push({w:nw,h:nh,d:o,m:om})}
- return lv}
 function buildPiece(){
  let x0=1e9,y0=1e9,x1=-1,y1=-1;
  for(let y=0;y<MN;y++)for(let x=0;x<MN;x++)if(mask[y*MN+x]>.002){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
@@ -440,94 +657,15 @@ $('copy').onclick=async()=>{
  say('src',`Added "${o.name}" to the builder: ${(pc.w*pc.mpp/1000).toFixed(1)} x ${(pc.h*pc.mpp/1000).toFixed(1)} km, peak +${Math.round(pc.peak)} m above base. Drag it into place on the right.`)};
 
 /* =====================================================================
-   PIECE SAMPLING / BAKING (objects are merged into the two layers at export)
+   OBJECT PANEL (side list, property boxes). Listens to the core.
    ===================================================================== */
-let _gs=0,_go=0,_w=0;
-function makeSampler(pc,P,mppT,needW){
- const c=Math.cos(P.rot),s=Math.sin(P.rot);let k=0;
- while(k<pc.lv.length-1&&pc.mpp*(2**(k+1))*P.scale<=mppT)k++;
- const L=pc.lv[k],lw=L.w,lh=L.h,ld=L.d,lm=(needW&&L.m)?L.m:null,wref=pc.peak*.1+1,inv=1/(pc.mpp*(2**k)*P.scale),cxk=pc.w/(2**k)/2,cyk=pc.h/(2**k)/2,hs=P.hs,px=P.x,py=P.y;
- return(wx,wy)=>{const dx=wx-px,dy=wy-py,fx=(c*dx+s*dy)*inv+cxk-.5,fy=(-s*dx+c*dy)*inv+cyk-.5;
-  if(fx<-1||fy<-1||fx>=lw||fy>=lh){_w=0;return 0}
-  const i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j,i1=i+1,j1=j+1,w00=(1-tx)*(1-ty),w10=tx*(1-ty),w01=(1-tx)*ty,w11=tx*ty,
-   n00=i>=0&&j>=0&&i<lw&&j<lh,n10=i1>=0&&j>=0&&i1<lw&&j<lh,n01=i>=0&&j1>=0&&i<lw&&j1<lh,n11=i1>=0&&j1>=0&&i1<lw&&j1<lh;
-  const rr=(n00?ld[j*lw+i]*w00:0)+(n10?ld[j*lw+i1]*w10:0)+(n01?ld[j1*lw+i]*w01:0)+(n11?ld[j1*lw+i1]*w11:0);
-  if(needW)_w=lm?((n00?lm[j*lw+i]*w00:0)+(n10?lm[j*lw+i1]*w10:0)+(n01?lm[j1*lw+i]*w01:0)+(n11?lm[j1*lw+i1]*w11:0)):Math.min(1,Math.abs(rr)/wref);
-  return rr*hs}}
-function pieceBounds(pc,P,off,mppL,limit){
- const R=.5*Math.hypot(pc.w,pc.h)*pc.mpp*P.scale+2*mppL,
-  i0=Math.max(0,Math.floor((P.x-R-off)/mppL)),i1=Math.min(limit-1,Math.ceil((P.x+R-off)/mppL)),
-  j0=Math.max(0,Math.floor((P.y-R-off)/mppL)),j1=Math.min(limit-1,Math.ceil((P.y+R-off)/mppL));
- return(i1<i0||j1<j0)?null:{i0,i1,j0,j1}}
-function addPiece(layer,off,mppL,pc,P,b,skipInner){
- const smp=makeSampler(pc,P,mppL);
- for(let j=b.j0;j<=b.j1;j++){const wy=off+(j+.5)*mppL,inJ=j>=PX0&&j<PX0+PXN;
-  for(let i=b.i0;i<=b.i1;i++){if(skipInner&&inJ&&i>=PX0&&i<PX0+PXN)continue;
-   const v=smp(off+(i+.5)*mppL,wy);if(v!==0)layer[j*N+i]+=v}}}
-function maxPiece(layer,off,mppL,pc,P,b,skipInner,level){
- const smp=makeSampler(pc,P,mppL,true);
- for(let j=b.j0;j<=b.j1;j++){const wy=off+(j+.5)*mppL,inJ=j>=PX0&&j<PX0+PXN;
-  for(let i=b.i0;i<=b.i1;i++){if(skipInner&&inJ&&i>=PX0&&i<PX0+PXN)continue;
-   const v=smp(off+(i+.5)*mppL,wy);if(_w>0){const k=j*N+i,T=layer[k],S=level+v;if(S>T)layer[k]=T+_w*(S-T)}}}}
-function syncWM(b,hm,wm){hm=hm||HM;wm=wm||WM; // world-map pixels inside the playable box = 4x4 block average of the heightmap
- const i0=Math.max(PX0,b.i0),i1=Math.min(PX0+PXN-1,b.i1),j0=Math.max(PX0,b.j0),j1=Math.min(PX0+PXN-1,b.j1);if(i1<i0||j1<j0)return;
- for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const a=(i-PX0)*4,bb=(j-PX0)*4;let s=0;
-  for(let dy=0;dy<4;dy++){const r=(bb+dy)*N+a;s+=hm[r]+hm[r+1]+hm[r+2]+hm[r+3]}wm[j*N+i]=s/16}}
-const FULLPLAY={i0:PX0,i1:PX0+PXN-1,j0:PX0,j1:PX0+PXN-1};
-function ringBounds(Wp){return{i0:Math.max(0,PX0-Wp),i1:Math.min(N-1,PX0+PXN-1+Wp),j0:Math.max(0,PX0-Wp),j1:Math.min(N-1,PX0+PXN-1+Wp)}}
-function blendEdge(km,wm){wm=wm||WM;const top=+$('bScale').value||4096;
- const Wp=Math.max(1,Math.round(km*1000/MPP_W)),lo=PX0,hi=PX0+PXN-1,b=ringBounds(Wp),w=b.i1-b.i0+1,h=b.j1-b.j0+1,tmp=new Float32Array(w*h);
- for(let y=b.j0;y<=b.j1;y++)for(let x=b.i0;x<=b.i1;x++){
-  if(x>=lo&&x<=hi&&y>=lo&&y<=hi)continue;
-  const qx=clamp(x,lo,hi),qy=clamp(y,lo,hi),dd=Math.hypot(x-qx,y-qy);if(dd>Wp)continue;
-  const ox=x<lo?lo-1:x>hi?hi+1:x,oy=y<lo?lo-1:y>hi?hi+1:y,delta=wm[qy*N+qx]-wm[oy*N+ox],t=clamp(1-(dd-1)/Wp,0,1);
-  tmp[(y-b.j0)*w+(x-b.i0)]=delta*t*t*(3-2*t)}
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=tmp[y*w+x];if(v!==0){const k=(y+b.j0)*N+x+b.i0,o=wm[k];wm[k]=Math.min(Math.max(o+v,Math.min(o,0)),Math.max(o,top))}}}
-function bake(){const hm=HM.slice(),wm=WM.slice(),vis=objs.filter(o=>o.visible&&!o.isRef);
- for(const o of vis){if(o.mode==='max')continue;const bH=pieceBounds(o.piece,o.P,OFF,MPP_H,N),bW=pieceBounds(o.piece,o.P,0,MPP_W,N);
-  if(bH)addPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false);if(bW)addPiece(wm,0,MPP_W,o.piece,o.P,bW,true)}
- for(const o of vis){if(o.mode!=='max')continue;const bH=pieceBounds(o.piece,o.P,OFF,MPP_H,N),bW=pieceBounds(o.piece,o.P,0,MPP_W,N);
-  if(bH)maxPiece(hm,OFF,MPP_H,o.piece,o.P,bH,false,o.level||0);if(bW)maxPiece(wm,0,MPP_W,o.piece,o.P,bW,true,o.level||0)}
- syncWM(FULLPLAY,hm,wm);if($('autoBlend').checked)blendEdge(+$('blendKm').value||3,wm);return{hm,wm}}
-
-/* =====================================================================
-   OBJECTS (non-destructive; list in the side panel)
-   ===================================================================== */
-let dirty=false,redoS=[];
-let selSet=new Set(),grpSig='',grpLast=0,brot=null,mq=null;
-let objs=[],selId=null,nextId=1,hist=[],editOpen=false,editTimer=0,baseMode='flat',baseNames={hm:'',wm:''};
-const selObj=()=>objs.find(o=>o.id===selId)||null;
-const selList=()=>objs.filter(o=>selSet.has(o.id));
-function qsel(ids){selSet=new Set(ids);selId=ids.length?ids[ids.length-1]:null}
-function setSel(ids){qsel(ids);renderList();syncProps();refreshB()}
+let grpSig='',grpLast=0,brot=null,mq=null;
 function updateCtl(){try{ctl.mouseButtons.RIGHT=(mode==='place'&&selList().length)?-1:THREE.MOUSE.PAN}catch(e){}}
-function applyRot(items,px,py,d){const c=Math.cos(d),sn=Math.sin(d);for(const it of items){const o=objs.find(q=>q.id===it.id);if(!o)continue;o.P.x=px+c*(it.x-px)-sn*(it.y-py);o.P.y=py+sn*(it.x-px)+c*(it.y-py);o.P.rot=it.r+d}}
-function rotItems(L){const px=L.reduce((a,o)=>a+o.P.x,0)/L.length,py=L.reduce((a,o)=>a+o.P.y,0)/L.length;return{px,py,items:L.map(o=>({id:o.id,x:o.P.x,y:o.P.y,r:o.P.rot}))}}
-function snapObjs(){return{sel:selId,sels:[...selSet],objs:objs.map(o=>({...o,P:{...o.P}}))}}
-function pushHist(){hist.push(snapObjs());if(hist.length>60)hist.shift();redoS=[];$('bUndo').disabled=false;$('bRedo').disabled=true;editOpen=false;if(!dirty){dirty=true;updTitle()}}
-function touch(){if(!editOpen){pushHist();editOpen=true}clearTimeout(editTimer);editTimer=setTimeout(()=>{editOpen=false},900)}
-function undo(){const h=hist.pop();if(!h)return;redoS.push(snapObjs());$('bRedo').disabled=false;if(!dirty){dirty=true;updTitle()}objs=h.objs;qsel(h.sels||(h.sel!=null?[h.sel]:[]));$('bUndo').disabled=!hist.length;editOpen=false;renderList();syncProps();refreshB();say('bld','Undone.')}
-function redo(){const h=redoS.pop();if(!h)return;hist.push(snapObjs());objs=h.objs;qsel(h.sels||[]);$('bUndo').disabled=false;$('bRedo').disabled=!redoS.length;editOpen=false;
- if(!dirty){dirty=true;updTitle()}renderList();syncProps();refreshB();say('bld','Redone.')}
-$('bUndo').onclick=undo;$('bRedo').onclick=redo;
-function selectAll(){setSel(objs.filter(o=>o.visible).map(o=>o.id))}
-function invertSel(){setSel(objs.filter(o=>o.visible&&!selSet.has(o.id)).map(o=>o.id))}
-function dupSel(){const L=selList();if(!L.length)return;pushHist();const ids=[];for(const o of L){const c={...o,id:nextId++,name:o.name+' copy',P:{...o.P,x:o.P.x+1500,y:o.P.y+1500}};objs.push(c);ids.push(c.id)}qsel(ids);renderList();syncProps();refreshB()}
-function addObject(piece,name){pushHist();const o={id:nextId++,name,piece,visible:true,mode:'add',level:0,levelSet:false,P:{x:WORLD/2,y:WORLD/2,rot:0,scale:1,hs:1}};objs.push(o);qsel([o.id]);renderList();syncProps();refreshB();return o}
-
-function addRef(type){const d=REFDEFS[type];pushHist();
- let x=WORLD/2,y=WORLD/2;if(viewMode==='2d'){x=v2.cx;y=v2.cy}
- const o={id:nextId++,name:d.name,isRef:true,ref:type,piece:null,visible:true,mode:'add',level:0,levelSet:true,P:{x,y,rot:0,scale:1,hs:1}};
- o.level=Math.round(terrainUnder(o));objs.push(o);qsel([o.id]);renderList();syncProps();refreshB();
- say('bld',`${d.name} added at its real size (${d.len.toLocaleString()} m long) for scale. Switch on Move objects to drag it. It is never exported.`);return o}
-function refAt(wx,wy,tol){for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(!o.visible||!o.isRef)continue;const d=REFDEFS[o.ref],P=o.P,c=Math.cos(P.rot),s=Math.sin(P.rot),hl=d.len*P.scale/2;
-  if(segDist(wx,wy,P.x-c*hl,P.y-s*hl,P.x+c*hl,P.y+s*hl)<=Math.max(tol,d.deckW*P.scale/2))return o}return null}
-$('addB').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
- if(v==='clear'){if(objs.some(o=>o.isRef)){pushHist();objs=objs.filter(o=>!o.isRef);qsel(selList().map(o=>o.id));renderList();syncProps();refreshB()}say('bld','Reference objects removed.');return}
- addRef(v)};
-function selectObj(id,add){if(id==null){if(selSet.size)setSel([]);return}
- if(add){const a=selList().map(o=>o.id),i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);setSel(a)}
- else{if(selSet.size===1&&selId===id)return;setSel([id])}}
+Core.on('objects',()=>{renderList();syncProps();refreshB()});
+Core.on('layers',()=>refreshB());
+Core.on('history',()=>{$('bUndo').disabled=!hist.length;$('bRedo').disabled=!redoS.length});
+$('bUndo').onclick=()=>runCmd('edit.undo');$('bRedo').onclick=()=>runCmd('edit.redo');
+function addRefHere(type){return viewMode==='2d'?addRef(type,v2.cx,v2.cy):addRef(type)}
 const objSub=o=>o.isRef?'scale ref':'+'+Math.round(o.piece.peak*o.P.hs)+' m'+(o.mode==='max'?' \u2191':'');
 function renderList(){const L=$('objList');L.innerHTML='';
  if(!objs.length){L.innerHTML='<div class="dim" style="padding:8px">No objects yet. Select terrain on the left and press <b>Copy to builder</b>.</div>';return}
@@ -536,9 +674,9 @@ function renderList(){const L=$('objList');L.innerHTML='';
   eye.onclick=e=>{e.stopPropagation();pushHist();o.visible=!o.visible;renderList();refreshB()};
   const nm=document.createElement('span');nm.className='nm';nm.textContent=o.name;
   const sub=document.createElement('small');sub.className='dim sub';sub.textContent=objSub(o);
-  r.append(eye,nm,sub);r.onclick=e=>selectObj(o.id,e.shiftKey);r.ondblclick=()=>{$('oName').focus();$('oName').select()};L.append(r)}}
+  r.append(eye,nm,sub);r.onclick=e=>selectObj(o.id,e.shiftKey);r.oncontextmenu=e=>{e.preventDefault();if(!selSet.has(o.id))selectObj(o.id);showContext(e.clientX,e.clientY)};r.ondblclick=()=>{$('oName').focus();$('oName').select()};L.append(r)}}
 function syncSliderLabels(){$('rotV').textContent=$('rot').value+'°';$('sclV').textContent=$('scl').value+'%';$('hslV').textContent=$('hsl').value+'%'}
-function syncProps(){const sl=selList(),multi=sl.length>1,o=sl.length?sl[sl.length-1]:null,en=!!o;updateCtl();if(!multi)grpSig='';['oName','oX','oY','oMode','oLevel','rot','scl','hsl','oDup','oDel'].forEach(i=>$(i).disabled=!en);
+function syncProps(){const sl=selList(),multi=sl.length>1,o=sl.length?sl[sl.length-1]:null,en=!!o;updateCtl();updObjMenu();if(!multi)grpSig='';['oName','oX','oY','oMode','oLevel','rot','scl','hsl','oDup','oDel'].forEach(i=>$(i).disabled=!en);
  if(multi){['oName','oX','oY','oMode','oLevel','scl','hsl','oDup'].forEach(i=>$(i).disabled=true);
   const sig=sl.map(q=>q.id).join(',');if(sig!==grpSig){grpSig=sig;grpLast=0;$('rot').value=0}syncSliderLabels();
   $('oLvlL').style.display=$('oLevel').style.display='none';$('oName').value=$('oX').value=$('oY').value='';
@@ -560,61 +698,12 @@ $('oName').oninput=e=>{const o=selObj();if(!o)return;touch();o.name=e.target.val
 ['rot','scl','hsl'].forEach(i=>$(i).oninput=()=>{const sl=selList();syncSliderLabels();if(sl.length>1){if(i==='rot'){touch();const g=rotItems(sl);applyRot(g.items,g.px,g.py,(+$('rot').value-grpLast)*Math.PI/180)}grpLast=+$('rot').value;refreshB();return}const o=selObj();if(!o)return;touch();o.P.rot=$('rot').value*Math.PI/180;o.P.scale=$('scl').value/100;o.P.hs=$('hsl').value/100;syncProps();refreshB()});
 $('oMode').onchange=e=>{const o=selObj();if(!o)return;pushHist();o.mode=e.target.value;if(o.mode==='max'&&!o.levelSet)o.level=Math.round(terrainUnder(o));syncProps();renderList();refreshB()};
 $('oLevel').oninput=e=>{const o=selObj();if(!o||e.target.value==='')return;touch();o.level=+e.target.value;o.levelSet=true;syncProps();refreshB()};
-$('oDup').onclick=dupSel;
-$('oDel').onclick=()=>{const L=selList();if(!L.length)return;pushHist();objs=objs.filter(q=>!selSet.has(q.id));qsel([]);renderList();syncProps();refreshB()};
-addEventListener('keydown',e=>{if(lassoPts||(overS&&selSrcRef)||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(e.key==='Delete'||e.key==='Backspace'){$('oDel').click();e.preventDefault()}
- else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){undo();e.preventDefault()}
- else if(e.key==='Escape'&&(mode==='place'||mode==='marquee'))selectObj(null)});
-function activeObjs(mppT){const add=[],max=[];for(const o of objs){if(!o.visible||o.isRef)continue;const pc=o.piece,isMax=o.mode==='max';
- (isMax?max:add).push({smp:makeSampler(pc,o.P,mppT,isMax),x:o.P.x,y:o.P.y,r:.5*Math.hypot(pc.w,pc.h)*pc.mpp*o.P.scale+2*mppT,sel:selSet.has(o.id),level:o.level||0})}
- return{add,max,n:add.length+max.length}}
-function objApply(L,wx,wy,T){_gs=_go=0;let s=0;
- for(let k=0;k<L.add.length;k++){const o=L.add[k];if(wx<o.x-o.r||wx>o.x+o.r||wy<o.y-o.r||wy>o.y+o.r)continue;const v=o.smp(wx,wy);s+=v;if(o.sel)_gs+=v;else _go+=v}
- let h=T+s;
- for(let k=0;k<L.max.length;k++){const o=L.max[k];if(wx<o.x-o.r||wx>o.x+o.r||wy<o.y-o.r||wy>o.y+o.r)continue;const v=o.smp(wx,wy);
-  if(_w>0){const S=o.level+v;if(S>h){const dl=_w*(S-h);h+=dl;if(o.sel)_gs+=dl;else _go+=dl}}}
- return h}
-function terrainUnder(o){const x=o.P.x,y=o.P.y,inside=x>OFF&&x<OFF+PLAY&&y>OFF&&y<OFF+PLAY;
- let T=inside?bl(HM,(x-OFF)/MPP_H-.5,(y-OFF)/MPP_H-.5):bl(WM,x/MPP_W-.5,y/MPP_W-.5);
- for(const q of objs){if(q===o||!q.visible||q.mode==='max'||q.isRef)continue;T+=makeSampler(q.piece,q.P,MPP_H)(x,y)}return T}
-function objAt(wx,wy){for(let k=objs.length-1;k>=0;k--){const o=objs[k];if(!o.visible||o.isRef)continue;if(Math.abs(makeSampler(o.piece,o.P,MPP_H)(wx,wy))>.5)return o}return null}
-
-/* =====================================================================
-   PROJECT SAVE / LOAD  (.cs2map = small header + compressed object data)
-   ===================================================================== */
-const packFloats=f=>deflate(new Uint8Array(f.buffer,f.byteOffset,f.byteLength));
-async function unpackFloats(u8){const raw=await inflate(u8);return new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))}
-async function buildProject(){
- say('bld','Preparing project…');await tick();
- const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
- const hdr={app:'CS2MapBuilder',version:2,saved:new Date().toISOString(),ground:+$('ground').value||0,nextId,
-  settings:{blendKm:+$('blendKm').value,autoBlend:$('autoBlend').checked,bScale:+$('bScale').value,cmax:+$('cmax').value,ex:+$('ex').value,bcint:+$('bcint').value},
-  base:{mode:baseMode,hmName:baseNames.hm,wmName:baseNames.wm},objects:[]};
- if($('incBase').checked&&baseMode!=='flat'){hdr.base.mode='embedded';hdr.base.hmLoaded=hmLoaded;hdr.base.hm=add(await packFloats(HM));hdr.base.wm=add(await packFloats(WM))}
- for(const o of objs){if(o.isRef){hdr.objects.push({isRef:true,ref:o.ref,name:o.name,visible:o.visible,level:o.level||0,levelSet:true,P:o.P});continue}hdr.objects.push({name:o.name,visible:o.visible,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,blob:add(await packFloats(o.piece.lv[0].d)),mblob:o.piece.lv[0].m?add(await packFloats(o.piece.lv[0].m)):null}})}
- let off=0;hdr.blobs=blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r});
- const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([67,83,50,77,65,80,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
- return new Blob([pre,hj,...blobs],{type:'application/octet-stream'})
-}
-const baseNote=()=>baseMode==='files'&&!$('incBase').checked?' The base terrain files are not inside it: re-open them after loading.':'';
-async function loadProject(f){
- say('bld','Loading project…');await tick();
- try{const ab=await f.arrayBuffer(),u=new Uint8Array(ab);
-  if(String.fromCharCode(...u.subarray(0,8))!=='CS2MAP01')throw new Error('this is not a Terrain Editor project file');
-  const hl=new DataView(ab).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len);
-  const list=[];let id=1;
-  for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])list.push({id:id++,name:o.name,isRef:true,ref:o.ref,piece:null,visible:o.visible!==false,mode:'add',level:o.level||0,levelSet:true,P:o.P});continue}const d=await unpackFloats(blob(o.piece.blob)),m=o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null;list.push({id:id++,name:o.name,visible:o.visible!==false,mode:o.mode||'add',level:o.level||0,levelSet:!!o.levelSet,P:o.P,piece:{w:o.piece.w,h:o.piece.h,mpp:o.piece.mpp,peak:o.piece.peak,baseElev:o.piece.baseElev,lv:pieceLevels(o.piece.w,o.piece.h,d,m)}})}
-  const st=hdr.settings||{};for(const[k,id2]of[['blendKm','blendKm'],['bScale','bScale'],['cmax','cmax'],['ex','ex']])if(st[k]!=null)$(id2).value=st[k];
-  if(st.autoBlend!=null)$('autoBlend').checked=st.autoBlend;if(st.bcint!=null)$('bcint').value=st.bcint;
-  let note='';const bs=hdr.base||{mode:'flat'};
-  if(bs.mode==='embedded'){HM.set(await unpackFloats(blob(bs.hm)));WM.set(await unpackFloats(blob(bs.wm)));hmLoaded=!!bs.hmLoaded;baseMode='files';baseNames={hm:bs.hmName||'',wm:bs.wmName||''};layerVer++}
-  else if(bs.mode==='flat'){$('ground').value=hdr.ground||0;WM.fill(hdr.ground||0);HM.fill(hdr.ground||0);hmLoaded=false;baseMode='flat';baseNames={hm:'',wm:''};layerVer++}
-  else{note=` The project used base terrain from files (${[bs.hmName&&'Heightmap "'+bs.hmName+'"',bs.wmName&&'Worldmap "'+bs.wmName+'"'].filter(Boolean).join(' and ')||'unnamed'}). Re-open them with Open Heightmap / Open Worldmap. The current base was left as it is.`}
-  pushHist();objs=list;nextId=id;qsel([]);renderList();syncProps();refreshB();
-  dirty=false;updTitle();say('bld',`Loaded ${list.length} object${list.length===1?'':'s'}.`+note+' Undo brings back what was there before.')}
- catch(err){say('bld','Could not load that project: '+err.message,true)}}
-
+$('oDup').onclick=()=>runCmd('edit.duplicate');
+$('oDel').onclick=()=>runCmd('edit.delete');
+$('addB').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
+ if(v==='clear'){runCmd('edit.removeReferences');return}
+ addRefHere(v)};
+/* ---- project files on disk (save folder, Save, Save as, Open) ---- */
 /* ---- save folder, Save, Save as (File System Access API; falls back to a download) ---- */
 const FSA=!!(window.showSaveFilePicker&&window.showDirectoryPicker);
 let saveDir=null,curFile=null;
@@ -630,16 +719,15 @@ async function chooseFolder(){
   say('bld','Save folder set to "'+h.name+'". Save as and Load will open there.');return true}
  catch(e){if(e.name!=='AbortError')say('bld','Could not use that folder: '+e.message+' Try making a new folder on your Desktop and choose that.',true);return false}}
 async function saveProject(asNew){
- if(!FSA){const b=await buildProject();download(b,'Terrain Project.cs2map');dirty=false;updTitle();say('bld','Saved Terrain Project.cs2map to your Downloads folder. (Save folders need Chrome or Edge.)'+baseNote());return}
+ if(!FSA){const b=await buildProject();download(b,'Terrain Project.cs2map');setDirty(false);say('bld','Saved Terrain Project.cs2map to your Downloads folder. (Save folders need Chrome or Edge.)'+baseNote());return}
  let h=(!asNew&&curFile)||null;
  if(h){try{if(await h.queryPermission({mode:'readwrite'})!=='granted'&&await h.requestPermission({mode:'readwrite'})!=='granted')h=null}catch(e){h=null}}
  if(!h){try{h=await showSaveFilePicker({id:'cs2saves',suggestedName:curFile?curFile.name:'Terrain Project.cs2map',startIn:saveDir||'desktop',types:PTYPES})}
   catch(e){if(e.name!=='AbortError')say('bld','Could not save: '+e.message,true);return}}
- try{const b=await buildProject();await writeTo(h,b);curFile=h;dirty=false;addRecent(h);whereLabel();
+ try{const b=await buildProject();await writeTo(h,b);curFile=h;setDirty(false);addRecent(h);whereLabel();
   say('bld','Saved '+h.name+(saveDir?' in '+saveDir.name:'')+' ('+(b.size/1048576).toFixed(1)+' MB) at '+new Date().toLocaleTimeString()+'.')}
  catch(e){say('bld','Could not save: '+e.message,true)}}
-$('bSave').onclick=()=>saveProject(false);$('bSaveAs').onclick=()=>saveProject(true);$('bFolder').onclick=chooseFolder;
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(e.shiftKey)}});
+$('bSave').onclick=()=>runCmd('file.save');$('bSaveAs').onclick=()=>runCmd('file.saveAs');$('bFolder').onclick=()=>runCmd('file.chooseFolder');
 document.querySelector('label.b:has(#fProj)').addEventListener('click',async e=>{
  if(!window.showOpenFilePicker)return;e.preventDefault();
  try{const[h]=await showOpenFilePicker({id:'cs2saves',startIn:saveDir||'desktop',types:PTYPES});const f=await h.getFile();await loadProject(f);curFile=h;addRecent(h);whereLabel()}
@@ -647,35 +735,11 @@ document.querySelector('label.b:has(#fProj)').addEventListener('click',async e=>
 (async()=>{const h=await kvGet('saveDir');if(h&&h.kind==='directory'){saveDir=h;whereLabel()}})();
 $('fProj').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadProject(f)};
 
-/* =====================================================================
-   BASE LAYERS: reset / open / export
-   ===================================================================== */
-$('bNew').onclick=()=>{baseMode='flat';baseNames={hm:'',wm:''};layerVer++;const g=+$('ground').value||0;WM.fill(g);HM.fill(g);hmLoaded=false;refreshB();say('bld',`Base terrain reset to flat at ${g} m. Objects were kept.`)};
-async function loadBuilder(kind,f){
- say('bld','Reading '+f.name+'…');await tick();
- try{const img=await decodePNG(await f.arrayBuffer()),{f:fr,warn}=pngToFraction(img),sc=+$('bScale').value||4096;let a=fr,w2='';
-  if(img.w!==N||img.h!==N){a=new Float32Array(N*N);w2=`Resampled ${img.w}x${img.h} to 4096. `;
-   for(let y=0;y<N;y++){const fy=clamp((y+.5)*img.h/N-.5,0,img.h-1.001),j=fy|0,ty=fy-j;for(let x=0;x<N;x++){const fx=clamp((x+.5)*img.w/N-.5,0,img.w-1.001),i=fx|0,tx=fx-i,k=j*img.w+i;
-    a[y*N+x]=(fr[k]*(1-tx)+fr[k+1]*tx)*(1-ty)+(fr[k+img.w]*(1-tx)+fr[k+img.w+1]*tx)*ty}}}
-  const tgt=kind==='HM'?HM:WM;for(let i=0;i<N*N;i++)tgt[i]=a[i]*sc;
-  if(kind==='HM'){hmLoaded=true;syncWM(FULLPLAY)}
-  else if(!hmLoaded){for(let y=0;y<N;y++){const fy=clamp(PX0+(y+.5)/4-.5,0,N-1.001),j=fy|0,ty=fy-j;for(let x=0;x<N;x++){const fx=clamp(PX0+(x+.5)/4-.5,0,N-1.001),i=fx|0,tx=fx-i,k=j*N+i;
-    HM[y*N+x]=(WM[k]*(1-tx)+WM[k+1]*tx)*(1-ty)+(WM[k+N]*(1-tx)+WM[k+N+1]*tx)*ty}}
-   w2+='Heightmap was empty, so it was upsampled from the world map centre. '}
-  else syncWM(FULLPLAY);
-  baseMode='files';baseNames[kind.toLowerCase()]=f.name;layerVer++;refreshB();
-  say('bld',`${kind==='HM'?'Heightmap':'World map'} loaded as the base terrain. ${warn}${w2}`)}catch(err){say('bld','Could not read that PNG: '+err.message,true)}}
-$('fHM').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBuilder('HM',f)};
-$('fWM').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBuilder('WM',f)};
-async function exportKinds(kinds){
- say('bld','Merging objects at full resolution…');await tick();const{hm,wm}=bake();let msg=[],bad=0;
- for(const kind of kinds){say('bld','Encoding '+(kind==='HM'?'Heightmap':'Worldmap')+'.png… (a few seconds)');await tick();
-  const{blob,clipped}=await encodePNG16(kind==='HM'?hm:wm,+$('bScale').value||4096);
-  download(blob,kind==='HM'?'Heightmap.png':'Worldmap.png');msg.push(`${kind==='HM'?'Heightmap':'Worldmap'}.png (${(blob.size/1048576).toFixed(1)} MB)`);
-  if(clipped){bad+=clipped}}
- say('bld',`Exported ${msg.join(' and ')}: 4096x4096, 16-bit.`+(bad?` WARNING: ${bad} pixels were outside 0–${$('bScale').value} m and got clipped.`:''),!!bad)}
-$('bExpHM').onclick=()=>exportKinds(['HM']);$('bExpWM').onclick=()=>exportKinds(['WM']);$('bExpBoth').onclick=()=>exportKinds(['HM','WM']);
-
+/* ---- base layer buttons ---- */
+$('bNew').onclick=resetBase;
+$('fHM').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBase('HM',f)};
+$('fWM').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadBase('WM',f)};
+$('bExpHM').onclick=()=>runCmd('file.exportHeightmap');$('bExpWM').onclick=()=>runCmd('file.exportWorldmap');$('bExpBoth').onclick=()=>runCmd('file.exportBoth');
 /* =====================================================================
    BUILDER WINDOW
    ===================================================================== */
@@ -782,8 +846,6 @@ bOv.addEventListener('wheel',e=>{e.preventDefault();const{wx,wy}=o2w(e);
 function resizeB(){const w=bldBox.clientWidth,h=bldBox.clientHeight;if(!w||!h)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
  bCv.width=bOv.width=w;bCv.height=bOv.height=h;bImg=null;if(!v2.fit)fit2D();if(viewMode==='2d')refreshB()}
 new ResizeObserver(resizeB).observe(bldBox);resizeB();
-function bl(a,fx,fy){const x=clamp(fx,0,N-1.001),y=clamp(fy,0,N-1.001),i=x|0,j=y|0,tx=x-i,ty=y-j,k=j*N+i;
- return(a[k]*(1-tx)+a[k+1]*tx)*(1-ty)+(a[k+N]*(1-tx)+a[k+N+1]*tx)*ty}
 const upm=()=>100/WORLD*(+$('ex').value/100);
 let bPend=false;function refreshB(){if(bPend)return;bPend=true;requestAnimationFrame(()=>{bPend=false;viewMode==='3d'?drawB():draw2D()})}
 
@@ -880,13 +942,13 @@ el.addEventListener('pointermove',e=>{
  if(e.buttons)return;const p=pickTerrain(e);if(p)hoverMsg(p.wx,p.wy)});
 function setMode(m){mode=m;ctl.mouseButtons.LEFT=(m==='orbit')?THREE.MOUSE.ROTATE:-1;$('mOrbit').textContent=viewMode==='2d'?'Pan':'Orbit';bOv.style.cursor=m==='place'?'move':m==='marquee'?'crosshair':'grab';
  $('mOrbit').classList.toggle('on',m==='orbit');$('mPlace').classList.toggle('on',m==='place');$('mMarq').classList.toggle('on',m==='marquee');el.style.cursor=m==='place'?'move':m==='marquee'?'crosshair':'default';updateCtl()}
-$('mOrbit').onclick=()=>setMode('orbit');$('mPlace').onclick=()=>setMode('place');$('mMarq').onclick=()=>setMode('marquee');
+$('mOrbit').onclick=()=>runCmd('tool.orbit');$('mPlace').onclick=()=>runCmd('tool.move');$('mMarq').onclick=()=>runCmd('tool.marquee');
 ['ex','cmax','tintObj'].forEach(i=>$(i).oninput=refreshB);
 function setView(w){ctl.target.set(0,0,0);if(w==='world')cam.position.set(0,75,95);else{cam.position.set(0,22,28)}ctl.update()}
 function setViewMode(m){viewMode=m;const d2=m==='2d';el.style.display=d2?'none':'';bCv.style.display=bOv.style.display=d2?'block':'none';
  $('g3d').style.display=$('g3dv').style.display=d2?'none':'';$('g2d').style.display=d2?'':'none';
  $('v3d').classList.toggle('on',!d2);$('v2d').classList.toggle('on',d2);setMode(mode);if(d2&&!v2.fit)fit2D();refreshB()}
-$('v3d').onclick=()=>setViewMode('3d');$('v2d').onclick=()=>setViewMode('2d');$('bcint').oninput=refreshB;$('vFit').onclick=()=>{fit2D();refreshB()};
+$('v3d').onclick=()=>runCmd('view.3d');$('v2d').onclick=()=>runCmd('view.2d');$('bcint').oninput=refreshB;$('vFit').onclick=()=>runCmd('view.frameWorld');
 $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 
 // ---- resizable split between the two windows (also driven by the Window menu) ----
@@ -915,16 +977,91 @@ $('vWorld').onclick=()=>setView('world');$('vPlay').onclick=()=>setView('play');
 
 
 /* =====================================================================
+   COMMAND LIST: every action the user can trigger has ONE named command here.
+   Menus, buttons, hotkeys and the right-click menu all call runCmd('name').
+   To add or change a shortcut, change it here (and only here).
+     label    text shown in menus (text or function)
+     key      shortcut text shown in menus
+     hot      keyboard triggers (see matchHot): key / code, mod, shift, alt, scope, pd (preventDefault)
+     enabled  function: false greys the command out
+     checked  function: true/false shows a tick in menus
+     run      what it does
+   Hotkey scopes: 'any' (even while typing), 'edit' (not while typing or lassoing),
+                  'objs' (like edit, and not while a source reference is selected),
+                  'canvas' (like edit, and only with the pointer over the builder)
+   ===================================================================== */
+const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
+const CMD={};
+const hasSel=()=>selList().length>0;
+CMD['file.new']={label:'New',run:()=>newProject()};
+CMD['file.open']={label:'Open…',key:CT+'O',hot:[{key:'o',mod:true,alt:false,scope:'any',pd:1}],run:()=>openProject()};
+CMD['file.revert']={label:'Revert',enabled:()=>!!curFile,run:()=>revertProject()};
+CMD['file.repository']={label:'Object Repository…',run:()=>openRepo()};
+CMD['file.save']={label:'Save',key:CT+'S',hot:[{key:'s',mod:true,alt:false,shift:false,scope:'any',pd:1}],run:()=>saveProject(false)};
+CMD['file.saveAs']={label:'Save As…',key:CT+'Shift+S',hot:[{key:'s',mod:true,alt:false,shift:true,scope:'any',pd:1}],run:()=>saveProject(true)};
+CMD['file.chooseFolder']={label:'Choose Save Folder…',run:()=>chooseFolder()};
+CMD['file.importSource']={label:'Source terrain PNG…',run:()=>$('fSrc').click()};
+CMD['file.importHeightmap']={label:'Base Heightmap PNG…',run:()=>$('fHM').click()};
+CMD['file.importWorldmap']={label:'Base Worldmap PNG…',run:()=>$('fWM').click()};
+CMD['file.exportHeightmap']={label:'Heightmap.png',run:()=>exportKinds(['HM'],download)};
+CMD['file.exportWorldmap']={label:'Worldmap.png',run:()=>exportKinds(['WM'],download)};
+CMD['file.exportBoth']={label:'Both',run:()=>exportKinds(['HM','WM'],download)};
+CMD['edit.undo']={label:'Undo',key:CT+'Z',hot:[{key:'z',mod:true,shift:false,scope:'objs',pd:1}],enabled:()=>hist.length>0,run:()=>undo()};
+CMD['edit.redo']={label:'Redo',key:CT+'Shift+Z',hot:[{key:'z',mod:true,shift:true,scope:'edit',pd:1},{key:'y',mod:true,scope:'edit',pd:1}],enabled:()=>redoS.length>0,run:()=>redo()};
+CMD['edit.selectAll']={label:'Select All',key:CT+'A',hot:[{key:'a',mod:true,alt:false,scope:'edit',pd:1}],enabled:()=>objs.length>0,run:()=>selectAll()};
+CMD['edit.selectNone']={label:'Select None',key:'Alt+A',hot:[{code:'KeyA',alt:true,mod:false,scope:'edit',pd:1},{key:'escape',scope:'objs',when:()=>mode==='place'||mode==='marquee'}],enabled:hasSel,run:()=>selectObj(null)};
+CMD['edit.invertSelection']={label:'Invert Selection',key:CT+'I',hot:[{key:'i',mod:true,alt:false,scope:'edit',pd:1}],enabled:()=>objs.length>0,run:()=>invertSel()};
+CMD['edit.duplicate']={label:'Duplicate',key:CT+'D',hot:[{key:'d',mod:true,alt:false,scope:'edit',pd:1}],enabled:hasSel,run:()=>dupSel()};
+CMD['edit.delete']={label:'Delete',key:'X',hot:[{key:'delete',scope:'objs',pd:1},{key:'backspace',scope:'objs',pd:1},{key:'x',mod:false,alt:false,scope:'canvas'}],enabled:hasSel,run:()=>deleteSel()};
+CMD['edit.addReferenceGGB']={label:'Golden Gate Bridge',run:()=>addRefHere('ggb')};
+CMD['edit.removeReferences']={label:'Remove all references',enabled:()=>objs.some(o=>o.isRef),run:()=>clearRefs()};
+CMD['tool.move']={label:'Tool: Move Objects',key:'G',hot:[{key:'g',mod:false,alt:false,scope:'canvas'}],checked:()=>mode==='place',run:()=>setMode('place')};
+CMD['tool.marquee']={label:'Tool: Marquee Select',key:'B',hot:[{key:'b',mod:false,alt:false,scope:'canvas'}],checked:()=>mode==='marquee',run:()=>setMode('marquee')};
+CMD['tool.orbit']={label:'Tool: Orbit / Pan',checked:()=>mode==='orbit',run:()=>setMode('orbit')};
+CMD['window.layoutColumns']={label:'Side by side',checked:()=>CS2layout.get().orient==='cols',run:()=>CS2layout.setOrient('cols')};
+CMD['window.layoutRows']={label:'Top and bottom',checked:()=>CS2layout.get().orient==='rows',run:()=>CS2layout.setOrient('rows')};
+CMD['window.layoutAuto']={label:'Automatic (by window width)',checked:()=>CS2layout.get().orient==='auto',run:()=>CS2layout.setOrient('auto')};
+CMD['window.showBoth']={label:'Both windows',checked:()=>CS2layout.get().view==='both',run:()=>CS2layout.setView('both')};
+CMD['window.showSource']={label:'Source only',checked:()=>CS2layout.get().view==='src',run:()=>CS2layout.setView('src')};
+CMD['window.showBuilder']={label:'Builder only',checked:()=>CS2layout.get().view==='bld',run:()=>CS2layout.setView('bld')};
+CMD['window.resetLayout']={label:'Reset Layout',run:()=>CS2layout.reset()};
+CMD['window.fullscreen']={label:'Toggle Fullscreen',key:'F11',run:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+CMD['view.3d']={label:'3D',checked:()=>viewMode==='3d',run:()=>setViewMode('3d')};
+CMD['view.2d']={label:'2D',checked:()=>viewMode==='2d',run:()=>setViewMode('2d')};
+CMD['view.frameWorld']={label:'Frame Whole Map',key:'Home',hot:[{key:'home',scope:'canvas'}],run:()=>{if(viewMode==='2d'){fit2D();refreshB()}else setView('world')}};
+CMD['view.framePlayable']={label:'Frame Playable Area',run:()=>{if(viewMode==='3d')setView('play');else{v2.cx=v2.cy=WORLD/2;v2.mpd=PLAY/Math.min(bCv.width,bCv.height)/.92;refreshB()}}};
+CMD['object.saveToLibrary']={label:'Save Object to Library…',enabled:hasSel,run:()=>saveObjToLibrary()};
+CMD['object.toggleHide']={label:()=>selList().every(o=>o.visible)?'Hide':'Show',enabled:hasSel,run:()=>toggleHide()};
+CMD['object.frame']={label:'Frame Selected',enabled:hasSel,run:()=>frameSel()};
+CMD['help.controls']={label:'Controls and Shortcuts',run:()=>showControls()};
+CMD['help.about']={label:'About Terrain Editor',run:()=>showAbout()};
+
+function runCmd(id){const c=CMD[id];if(!c){console.warn('unknown command',id);return}if(c.enabled&&!c.enabled())return;c.run()}
+// a menu entry made from a command
+function mi(id,over){const c=CMD[id];if(!c)throw new Error('unknown command '+id);
+ const it={l:typeof c.label==='function'?c.label():c.label,a:()=>runCmd(id)};
+ if(c.key)it.k=c.key;if(c.enabled&&!c.enabled())it.dis=1;if(c.checked)it.ck=!!c.checked();return Object.assign(it,over)}
+
+// ---- one hotkey dispatcher for all commands ----
+const typing=()=>/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+function scopeOK(s){if(s==='any')return true;if(typing()||lassoPts)return false;if(s==='objs')return !(overS&&selSrcRef);if(s==='canvas')return !!overB;return true}
+function matchHot(h,e){const mod=e.ctrlKey||e.metaKey;
+ if(h.key!==undefined&&e.key.toLowerCase()!==h.key)return false;if(h.code!==undefined&&e.code!==h.code)return false;
+ if(h.mod!==undefined&&h.mod!==mod)return false;if(h.shift!==undefined&&h.shift!==e.shiftKey)return false;if(h.alt!==undefined&&h.alt!==e.altKey)return false;
+ if(h.when&&!h.when())return false;return true}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeMenus();$('modal').style.display='none'}
+ for(const id in CMD)for(const h of CMD[id].hot||[]){if(scopeOK(h.scope)&&matchHot(h,e)){if(h.pd)e.preventDefault();runCmd(id);return}}});
+/* =====================================================================
    MENU BAR (File / Edit / Window / Help), modal dialogs, shortcuts
    ===================================================================== */
-const APP_BUILD=12,BUILDS=[
- {n:11,t:'Version dropdown and Refresh button',f:'versions/build-11.html'},
- {n:10,t:'Renamed Terrain Editor, new icon',f:'versions/build-10.html'},
- {n:9,t:'Menu bar, Redo, window layouts',f:'versions/build-9.html'},
- {n:8,t:'Save, Save as, Save folder, Ctrl+S',f:'versions/build-8.html'},
- {n:7,t:'Marquee select, multi-select, group move and rotate',f:'versions/build-7.html'},
+const APP_BUILD=17,BUILDS=[
+ {n:16,t:'Core separated from interface',f:'versions/build-16.html'},
+ {n:15,t:'Source split into files',f:'versions/build-15.html'},
+ {n:14,t:'Safety-net tests',f:'versions/build-14.html'},
+ {n:13,t:'Right-click menu and Object menu',f:'versions/build-13.html'},
+ {n:12,t:'Object Repository (library and community shelf)',f:'versions/build-12.html'},
 ];
-const isMac=/Mac/.test(navigator.platform),CT=isMac?'⌘':'Ctrl+';
 const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let recent=[];
 async function addRecent(h){recent=[{name:h.name,h},...recent.filter(r=>r.name!==h.name)].slice(0,5);await kvSet('recent',recent);}
@@ -933,7 +1070,7 @@ async function openRecent(r){try{if(await r.h.queryPermission({mode:'read'})!=='
   const f=await r.h.getFile();await loadProject(f);curFile=r.h;addRecent(r.h);whereLabel()}catch(e){say('bld','Could not open '+r.name+': '+e.message,true)}}
 function openProject(){document.querySelector('label.b:has(#fProj)').click()}
 function newProject(){if(dirty&&!confirm('Start a new project? Changes since your last save will be lost.'))return;
- objs=[];hist=[];redoS=[];qsel([]);curFile=null;$('bUndo').disabled=true;$('bRedo').disabled=true;$('bNew').click();renderList();syncProps();refreshB();dirty=false;whereLabel();say('bld','New project: flat map, no objects.')}
+ curFile=null;clearProject();whereLabel()}
 async function revertProject(){if(!curFile)return;if(dirty&&!confirm('Reload the saved file? Changes since your last save will be lost.'))return;
  try{await loadProject(await curFile.getFile())}catch(e){say('bld','Could not reload: '+e.message,true)}}
 function updTitle(){const n=curFile?curFile.name.replace(/\.cs2map$/,''):'Untitled';$('mbTitle').textContent=n+(dirty?' ●':'');document.title=(dirty?'* ':'')+n+' – Terrain Editor'}
@@ -943,7 +1080,7 @@ $('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))$('modal'
 function showControls(){const R=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;showModal('<h3>Controls and shortcuts</h3>'
  +'<h4>Builder, 3D view</h4><table>'+R('Left-drag','Orbit (Orbit on) • move the clicked object (Move objects on) • draw a selection box (Marquee on)')+R('Middle-drag','Orbit in any mode')+R('Right-drag','Pan. With objects selected in Move objects mode: rotate them')+R('Scroll','Zoom')+R('W A S D','Move around (Shift = faster)')+'</table>'
  +'<h4>Builder, 2D view</h4><table>'+R('Drag / right-drag / middle-drag','Pan (right-drag rotates a selection in Move objects mode)')+R('Scroll','Zoom')+R('W A S D','Pan')+'</table>'
- +'<h4>Selecting</h4><table>'+R('Click','Select one object')+R('Shift + click / Shift + box','Add to or remove from the selection')+R(CT+'A / Alt+A / '+CT+'I','Select all / none / invert')+R('B / G','Marquee / Move objects (mouse over the builder)')+R('Del or X',"Delete selected")+R(CT+'D','Duplicate')+R(CT+'Z / '+CT+'Shift+Z','Undo / Redo')+'</table>'
+ +'<h4>Selecting</h4><table>'+R('Click','Select one object')+R('Shift + click / Shift + box','Add to or remove from the selection')+R(CT+'A / Alt+A / '+CT+'I','Select all / none / invert')+R('B / G','Marquee / Move objects (mouse over the builder)')+R('Right-click an object','Menu: save to library, duplicate, hide, frame, delete (also under the Object menu)')+R('Del or X',"Delete selected")+R(CT+'D','Duplicate')+R(CT+'Z / '+CT+'Shift+Z','Undo / Redo')+'</table>'
  +'<h4>Source window</h4><table>'+R('Left-drag','Paint with the brush (Brush) • click points (Lasso)')+R('Right/middle/Space-drag','Pan')+R('Scroll','Zoom')+R('W A S D','Pan (Shift = faster)')+R('Reference object','Drag to move, Shift + scroll to rotate, Del removes')+'</table>'
  +'<h4>Files</h4><table>'+R(CT+'S','Save')+R(CT+'Shift+S','Save as')+R(CT+'O','Open a project')+R('Home','Frame the whole map (mouse over the builder)')+R('Object Repository','File menu, or the button next to Add Object: save, share and insert terrain objects')+'</table>')}
 function showAbout(){showModal(`<h3>Terrain Editor</h3><p>Build ${APP_BUILD}. Import terraining.com heightmaps, copy terrain into a flat map as editable objects, preview in 3D or 2D, and export <b>Heightmap.png</b> and <b>Worldmap.png</b> for the Cities: Skylines 2 map editor.</p><p class="dim">Everything runs in your browser. Nothing is uploaded anywhere.</p>`)}
@@ -963,29 +1100,42 @@ async function checkUpdate(manual){try{const r=await fetch(BASE+'version.json?'+
 $('btnRefresh').onclick=async()=>{if(await checkUpdate(true))goLatest()};
 checkUpdate(false);setInterval(()=>checkUpdate(false),600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 const SEP={sep:1};
-function menuDefs(){const hasS=selList().length>0,L=CS2layout.get(),ck=(v)=>v;return{
- File:[{l:'New',a:newProject},{l:'Open…',k:CT+'O',a:openProject},
+function menuDefs(){return{
+ File:[mi('file.new'),mi('file.open'),
   {l:'Open Recent',sub:recent.length?[...recent.map(r=>({l:r.name,a:()=>openRecent(r)})),SEP,{l:'Clear list',a:()=>{recent=[];kvSet('recent',[])}}]:[{l:'(empty)',dis:1}],dis:!FSA},
-  {l:'Revert',a:revertProject,dis:!curFile},SEP,{l:'Object Repository\u2026',a:()=>openRepo()},SEP,
-  {l:'Save',k:CT+'S',a:()=>saveProject(false)},{l:'Save As…',k:CT+'Shift+S',a:()=>saveProject(true)},{l:'Choose Save Folder…',a:chooseFolder},SEP,
-  {l:'Import',sub:[{l:'Source terrain PNG…',a:()=>$('fSrc').click()},{l:'Base Heightmap PNG…',a:()=>$('fHM').click()},{l:'Base Worldmap PNG…',a:()=>$('fWM').click()}]},
-  {l:'Export',sub:[{l:'Heightmap.png',a:()=>$('bExpHM').click()},{l:'Worldmap.png',a:()=>$('bExpWM').click()},{l:'Both',a:()=>$('bExpBoth').click()}]}],
- Edit:[{l:'Undo',k:CT+'Z',a:undo,dis:!hist.length},{l:'Redo',k:CT+'Shift+Z',a:redo,dis:!redoS.length},SEP,
-  {l:'Select All',k:CT+'A',a:selectAll,dis:!objs.length},{l:'Select None',k:'Alt+A',a:()=>selectObj(null),dis:!hasS},{l:'Invert Selection',k:CT+'I',a:invertSel,dis:!objs.length},SEP,
-  {l:'Duplicate',k:CT+'D',a:dupSel,dis:!hasS},{l:'Save Selection to Library\u2026',a:()=>{openRepo('mine');saveForm()},dis:!hasS},{l:'Delete',k:'X',a:()=>$('oDel').click(),dis:!hasS},SEP,
-  {l:'Add Reference Object',sub:[{l:'Golden Gate Bridge',a:()=>addRef('ggb')},SEP,{l:'Remove all references',a:()=>{$('addB').value='clear';$('addB').onchange({target:$('addB')})},dis:!objs.some(o=>o.isRef)}]},SEP,
-  {l:'Tool: Move Objects',k:'G',ck:mode==='place',a:()=>setMode('place')},{l:'Tool: Marquee Select',k:'B',ck:mode==='marquee',a:()=>setMode('marquee')},{l:'Tool: Orbit / Pan',ck:mode==='orbit',a:()=>setMode('orbit')}],
- Window:[{l:'Layout',sub:[{l:'Side by side',ck:L.orient==='cols',a:()=>CS2layout.setOrient('cols')},{l:'Top and bottom',ck:L.orient==='rows',a:()=>CS2layout.setOrient('rows')},{l:'Automatic (by window width)',ck:L.orient==='auto',a:()=>CS2layout.setOrient('auto')}]},
-  {l:'Show',sub:[{l:'Both windows',ck:L.view==='both',a:()=>CS2layout.setView('both')},{l:'Source only',ck:L.view==='src',a:()=>CS2layout.setView('src')},{l:'Builder only',ck:L.view==='bld',a:()=>CS2layout.setView('bld')}]},
-  {l:'Reset Layout',a:()=>CS2layout.reset()},SEP,
-  {l:'Builder View',sub:[{l:'3D',ck:viewMode==='3d',a:()=>setViewMode('3d')},{l:'2D',ck:viewMode==='2d',a:()=>setViewMode('2d')}]},
-  {l:'Frame Whole Map',k:'Home',a:()=>viewMode==='2d'?$('vFit').click():setView('world')},{l:'Frame Playable Area',a:()=>{if(viewMode==='3d')setView('play');else{v2.cx=v2.cy=WORLD/2;v2.mpd=PLAY/Math.min(bCv.width,bCv.height)/.92;refreshB()}}},SEP,
-  {l:'Toggle Fullscreen',k:'F11',a:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}],
- Help:[{l:'Controls and Shortcuts',a:showControls},SEP,
+  mi('file.revert'),SEP,mi('file.repository'),SEP,
+  mi('file.save'),mi('file.saveAs'),mi('file.chooseFolder'),SEP,
+  {l:'Import',sub:[mi('file.importSource'),mi('file.importHeightmap'),mi('file.importWorldmap')]},
+  {l:'Export',sub:[mi('file.exportHeightmap'),mi('file.exportWorldmap'),mi('file.exportBoth')]}],
+ Edit:[mi('edit.undo'),mi('edit.redo'),SEP,
+  mi('edit.selectAll'),mi('edit.selectNone'),mi('edit.invertSelection'),SEP,
+  mi('edit.duplicate'),mi('edit.delete'),SEP,
+  {l:'Add Reference Object',sub:[mi('edit.addReferenceGGB'),SEP,mi('edit.removeReferences')]},SEP,
+  mi('tool.move'),mi('tool.marquee'),mi('tool.orbit')],
+ Window:[{l:'Layout',sub:[mi('window.layoutColumns'),mi('window.layoutRows'),mi('window.layoutAuto')]},
+  {l:'Show',sub:[mi('window.showBoth'),mi('window.showSource'),mi('window.showBuilder')]},
+  mi('window.resetLayout'),SEP,
+  {l:'Builder View',sub:[mi('view.3d'),mi('view.2d')]},
+  mi('view.frameWorld'),mi('view.framePlayable'),SEP,
+  mi('window.fullscreen')],
+ Object:objectItems(),
+ Help:[mi('help.controls'),SEP,
   {l:'Version History',sub:[{l:'Build '+APP_BUILD+' (this one)',ck:true},SEP,...BUILDS.map(b=>({l:'Build '+b.n+' – '+b.t,a:()=>goBuild(b)}))]},SEP,
-  {l:'About Terrain Editor',a:showAbout}]}}
+  mi('help.about')]}}
+
+function saveObjToLibrary(){if(!selList().length)return;openRepo('mine');saveForm()}
+function toggleHide(){const L=selList(),show=!L.every(o=>o.visible);if(!L.length)return;pushHist();for(const o of L)o.visible=show;renderList();syncProps();refreshB()}
+function frameSel(){const L=selList();if(!L.length)return;const cx=L.reduce((a,o)=>a+o.P.x,0)/L.length,cy=L.reduce((a,o)=>a+o.P.y,0)/L.length;
+ if(viewMode==='2d'){v2.cx=cx;v2.cy=cy;refreshB()}else{const k=100/WORLD,t=new THREE.Vector3(cx*k-50,elevAt(cx,cy).h*upm(),cy*k-50),d=t.clone().sub(ctl.target);cam.position.add(d);ctl.target.copy(t)}}
+function objectItems(){return[mi('object.saveToLibrary'),SEP,mi('edit.duplicate',{dis:0}),mi('object.toggleHide'),mi('object.frame'),SEP,mi('edit.delete',{dis:0})]}
+function updObjMenu(){const on=selList().length>0,b=$('mbObject');b.style.display=on?'':'none';if(!on&&openName==='Object')closeMenus()}
+let ctxOpen=false,rcl=null;
+function showContext(x,y){closeMenus();ctxOpen=true;buildPanel(objectItems(),x,y)}
+function ctxHit(e,is3d){if(is3d){const rp=refPick3D(e);if(rp)return rp;const p=pickTerrain(e);return p?objAt(p.wx,p.wy):null}const{wx,wy}=o2w(e);return refAt(wx,wy,10*v2.mpd)||objAt(wx,wy)}
+[el,bOv].forEach((t,i)=>t.addEventListener('pointerdown',e=>{if(e.button!==2)return;rcl={x:e.clientX,y:e.clientY,hit:ctxHit(e,i===0)}}));
+addEventListener('pointerup',e=>{if(!rcl||e.button!==2)return;const c=rcl;rcl=null;if(Math.hypot(e.clientX-c.x,e.clientY-c.y)>5||!c.hit)return;if(!selSet.has(c.hit.id))selectObj(c.hit.id);showContext(e.clientX,e.clientY)});
 let panels=[],openName=null;
-function closeMenus(){panels.forEach(p=>p.remove());panels=[];openName=null;document.querySelectorAll('#menubar .mb').forEach(b=>b.classList.remove('open'))}
+function closeMenus(){panels.forEach(p=>p.remove());panels=[];openName=null;ctxOpen=false;document.querySelectorAll('#menubar .mb').forEach(b=>b.classList.remove('open'))}
 function closeSubs(p){while(panels.length&&panels[panels.length-1]!==p){panels.pop().remove()}}
 function buildPanel(items,x,y){const p=document.createElement('div');p.className='menu';
  for(const it of items){if(it.sep){const d=document.createElement('div');d.className='msep';p.append(d);continue}
@@ -1000,18 +1150,8 @@ function openMenu(name,btn){closeMenus();openName=name;btn.classList.add('open')
 document.querySelectorAll('#menubar .mb').forEach(b=>{
  b.addEventListener('click',()=>{openName===b.dataset.m?closeMenus():openMenu(b.dataset.m,b)});
  b.addEventListener('mouseenter',()=>{if(openName&&openName!==b.dataset.m)openMenu(b.dataset.m,b)})});
-addEventListener('pointerdown',e=>{if(openName&&!e.target.closest('.menu')&&!e.target.closest('#menubar'))closeMenus()});
+addEventListener('pointerdown',e=>{if((openName||ctxOpen)&&!e.target.closest('.menu')&&!(openName&&e.target.closest('#menubar')))closeMenus()});
 addEventListener('blur',closeMenus);
-addEventListener('keydown',e=>{const inp=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
- if(e.key==='Escape'){closeMenus();$('modal').style.display='none'}
- if(mod&&!e.altKey&&k==='o'){e.preventDefault();openProject();return}
- if(inp||lassoPts)return;
- if(mod&&((k==='z'&&e.shiftKey)||k==='y')){e.preventDefault();redo();return}
- if(mod&&!e.altKey&&k==='a'){e.preventDefault();selectAll();return}
- if(mod&&!e.altKey&&k==='i'){e.preventDefault();invertSel();return}
- if(mod&&!e.altKey&&k==='d'){e.preventDefault();dupSel();return}
- if(e.altKey&&!mod&&e.code==='KeyA'){e.preventDefault();selectObj(null);return}
- if(!mod&&!e.altKey&&overB){if(k==='x')$('oDel').click();else if(k==='b')setMode('marquee');else if(k==='g')setMode('place');else if(e.key==='Home')viewMode==='2d'?$('vFit').click():setView('world')}});
 updTitle();
 
 
@@ -1025,19 +1165,6 @@ const idbDel=async k=>{const d=await idb();return new Promise((res,rej)=>{const 
 let libIdx=[],repoTab='mine',repoQ='',commList=null,commErr='';
 (async()=>{libIdx=(await kvGet('libIndex'))||[]})();
 const safeName=t=>(String(t).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,60)||'object');
-const u8buf=u=>u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);
-async function buildTobj(list,meta){const blobs=[],add=u=>{blobs.push(u);return blobs.length-1};
- const cx=list.reduce((a,o)=>a+o.P.x,0)/list.length,cy=list.reduce((a,o)=>a+o.P.y,0)/list.length,objsH=[];
- for(const o of list){const P={dx:o.P.x-cx,dy:o.P.y-cy,rot:o.P.rot,scale:o.P.scale,hs:o.P.hs};
-  if(o.isRef){objsH.push({isRef:true,ref:o.ref,name:o.name,P,level:o.level||0});continue}
-  const pc=o.piece,lv=pc.lv[0];objsH.push({name:o.name,mode:o.mode||'add',level:o.level||0,P,piece:{w:pc.w,h:pc.h,mpp:pc.mpp,peak:pc.peak,baseElev:pc.baseElev,blob:add(await packFloats(lv.d)),mblob:lv.m?add(await packFloats(lv.m)):null}})}
- let off=0;const hdr={app:'TerrainEditor',kind:'object',version:1,meta,objects:objsH,blobs:blobs.map(b=>{const r={off,len:b.length};off+=b.length;return r})};
- const hj=new TextEncoder().encode(JSON.stringify(hdr)),pre=new Uint8Array(12);pre.set([84,79,66,74,48,48,48,49]);new DataView(pre.buffer).setUint32(8,hj.length);
- return new Uint8Array(await new Blob([pre,hj,...blobs]).arrayBuffer())}
-async function parseTobj(buf){const u=new Uint8Array(buf);if(String.fromCharCode(...u.subarray(0,8))!=='TOBJ0001')throw new Error('this is not a Terrain Editor object file');
- const hl=new DataView(buf).getUint32(8),hdr=JSON.parse(new TextDecoder().decode(u.subarray(12,12+hl))),b0=12+hl,blob=i=>u.subarray(b0+hdr.blobs[i].off,b0+hdr.blobs[i].off+hdr.blobs[i].len),out=[];
- for(const o of hdr.objects){if(o.isRef){if(REFDEFS[o.ref])out.push(o);continue}out.push({...o,d:await unpackFloats(blob(o.piece.blob)),m:o.piece.mblob!=null?await unpackFloats(blob(o.piece.mblob)):null})}
- return{meta:hdr.meta||{},objs:out}}
 function makeThumb(list){const T=112,cv=document.createElement('canvas');cv.width=cv.height=T;const g=cv.getContext('2d');g.fillStyle='#16221d';g.fillRect(0,0,T,T);
  const ts=list.filter(o=>!o.isRef);
  if(ts.length){const cx=ts.reduce((a,o)=>a+o.P.x,0)/ts.length,cy=ts.reduce((a,o)=>a+o.P.y,0)/ts.length;let r=1;
@@ -1056,13 +1183,7 @@ function makeThumb(list){const T=112,cv=document.createElement('canvas');cv.widt
 async function libAdd(u8,meta){const id=meta.id||('i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));meta={...meta,id};
  await idbPut('lib:'+id,u8);libIdx=[meta,...libIdx.filter(m=>m.id!==id)];await idbPut('libIndex',libIdx);return meta}
 async function libDel(id){await idbDel('lib:'+id);libIdx=libIdx.filter(m=>m.id!==id);await idbPut('libIndex',libIdx)}
-function insertParsed(p){const cx=viewMode==='2d'?v2.cx:WORLD/2,cy=viewMode==='2d'?v2.cy:WORLD/2;pushHist();const ids=[];
- for(const sp of p.objs){const P={x:cx+sp.P.dx,y:cy+sp.P.dy,rot:sp.P.rot||0,scale:sp.P.scale||1,hs:sp.P.hs||1};
-  const o=sp.isRef?{id:nextId++,name:sp.name,isRef:true,ref:sp.ref,piece:null,visible:true,mode:'add',level:0,levelSet:true,P}
-   :{id:nextId++,name:sp.name,piece:{w:sp.piece.w,h:sp.piece.h,mpp:sp.piece.mpp,peak:sp.piece.peak,baseElev:sp.piece.baseElev,lv:pieceLevels(sp.piece.w,sp.piece.h,sp.d,sp.m)},visible:true,mode:sp.mode||'add',level:0,levelSet:false,P};
-  objs.push(o);if(sp.isRef||o.mode==='max')o.level=Math.round(terrainUnder(o));ids.push(o.id)}
- qsel(ids);renderList();syncProps();refreshB();$('modal').style.display='none';
- say('bld',`Inserted "${p.meta.title||'object'}" (${ids.length} object${ids.length===1?'':'s'}) at the centre of the view. Switch on Move objects to place it.`)}
+function insertHere(p){insertParsed(p,...(viewMode==='2d'?[v2.cx,v2.cy]:[]));$('modal').style.display='none'}
 function ce(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function repoCard(meta,acts){const c=ce('div','rcard');const img=ce('img');img.alt='';if(/^data:image\/(jpeg|png);base64,/.test(meta.thumb||''))img.src=meta.thumb;c.append(img,ce('div','t',meta.title||'Untitled'));
  if(meta.author)c.append(ce('div','m','by '+meta.author));
@@ -1086,7 +1207,7 @@ async function renderRepo(){const box=$('modal').firstElementChild;box.innerHTML
  function match(x){const t=repoQ.trim().toLowerCase();return!t||[x.title,x.author,x.description,...(x.tags||[])].join(' ').toLowerCase().includes(t)}
  async function fillGrid(){grid.innerHTML='';
   if(repoTab==='mine'){const L=libIdx.filter(match);if(!L.length)grid.append(ce('div','rempty',libIdx.length?'Nothing matches that search.':'Your library is empty. Select objects in the builder and press “Save selection…”, or import a file.'));
-   for(const x of L)grid.append(repoCard(x,[['Insert',async()=>{const u=await idbGet('lib:'+x.id);if(!u)throw new Error('That item is missing from storage.');insertParsed(await parseTobj(u8buf(u)))}],
+   for(const x of L)grid.append(repoCard(x,[['Insert',async()=>{const u=await idbGet('lib:'+x.id);if(!u)throw new Error('That item is missing from storage.');insertHere(await parseTobj(u8buf(u)))}],
     ['Export',async()=>{const u=await idbGet('lib:'+x.id);download(new Blob([u]),safeName(x.title)+'.tobj')}],
     ['Delete',async()=>{if(!confirm('Delete "'+x.title+'" from your library?'))return;await libDel(x.id);renderRepo()}]]))}
   else{if(commList===null){grid.append(ce('div','rempty','Loading the community shelf…'));
@@ -1096,7 +1217,7 @@ async function renderRepo(){const box=$('modal').firstElementChild;box.innerHTML
    if(commErr)grid.append(ce('div','rempty',commErr));
    else if(!commList.length)grid.append(ce('div','rempty','The shelf is empty for now.'));
    const get=async x=>{const r=await fetch(BASE+x.file+'?'+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Could not download '+x.title);return await r.arrayBuffer()};
-   for(const x of commList.filter(match))grid.append(repoCard(x,[['Insert',async()=>insertParsed(await parseTobj(await get(x)))],
+   for(const x of commList.filter(match))grid.append(repoCard(x,[['Insert',async()=>insertHere(await parseTobj(await get(x)))],
     ['Save to my library',async()=>{const buf=await get(x),p=await parseTobj(buf);await libAdd(new Uint8Array(buf),{...p.meta,id:x.id||p.meta.id});say('bld','Saved "'+x.title+'" to your library.');renderRepo()}]]))}}
  fillGrid()}
 function saveForm(){const L=selList();const box=$('modal').firstElementChild;box.innerHTML='';box.append(ce('h3',null,'Save selection to library'));
@@ -1118,7 +1239,7 @@ function saveForm(){const L=selList();const box=$('modal').firstElementChild;box
 {const inp=document.createElement('input');inp.type='file';inp.id='fTobj';inp.accept='.tobj';inp.multiple=true;inp.hidden=true;document.body.append(inp);
  inp.onchange=async()=>{const fs=[...inp.files];inp.value='';let n=0;for(const f of fs){try{const buf=await f.arrayBuffer(),p=await parseTobj(buf);await libAdd(new Uint8Array(buf),{...p.meta,title:p.meta.title||f.name.replace(/\.tobj$/i,'')});n++}catch(e){say('bld','Could not import '+f.name+': '+e.message,true)}}
   if(n){say('bld','Imported '+n+' object'+(n===1?'':'s')+' into your library.');repoTab='mine';openRepo()}}}
-$('btnRepo').onclick=()=>openRepo();
+$('btnRepo').onclick=()=>runCmd('file.repository');
 
 // ---- init ----
 sizeCanvases();renderList();syncProps();$('bNew').click();

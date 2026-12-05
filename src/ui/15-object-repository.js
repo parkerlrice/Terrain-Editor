@@ -21,7 +21,7 @@ function makeThumb(list){const T=112,cv=document.createElement('canvas');cv.widt
    const gx=(H[k-1]-H[k+1])/(2*mp),gy=(H[k-W2]-H[k+W2])/(2*mp),sh=Math.max(.6,Math.min(1.3,.95+(gx+gy)*1.6));ramp(h/pk,c);
    im.data[o4]=Math.min(255,c[0]*255*sh);im.data[o4+1]=Math.min(255,c[1]*255*sh);im.data[o4+2]=Math.min(255,c[2]*255*sh)}
   g.putImageData(im,0,0)}
- else{g.strokeStyle='#ff5a28';g.lineWidth=6;g.beginPath();g.moveTo(10,T/2);g.lineTo(T-10,T/2);g.stroke();g.fillStyle='#fff';g.fillRect(T*.3,T/2-24,5,48);g.fillRect(T*.7,T/2-24,5,48)}
+ else{g.strokeStyle=THEME.ref;g.lineWidth=6;g.beginPath();g.moveTo(10,T/2);g.lineTo(T-10,T/2);g.stroke();g.fillStyle='#fff';g.fillRect(T*.3,T/2-24,5,48);g.fillRect(T*.7,T/2-24,5,48)}
  return cv.toDataURL('image/jpeg',.82)}
 async function libAdd(u8,meta){const id=meta.id||('i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));meta={...meta,id};
  await idbPut('lib:'+id,u8);libIdx=[meta,...libIdx.filter(m=>m.id!==id)];await idbPut('libIndex',libIdx);return meta}
